@@ -1742,7 +1742,7 @@ class Component extends DCLogic {
     try { document.documentElement.style.overflow = ''; window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) {}
     // Start the motion on the compositor first, then let Preact catch up a couple of frames later,
     // so the re-render of the page never delays or stutters the reveal.
-    const EASE = 'cubic-bezier(.32,.72,0,1)', D = skip ? 620 : 820;
+    const EASE = 'cubic-bezier(.32,.72,0,1)', D = skip ? 560 : 700;
     try {
       const el = document.querySelector('.intro'), stg = el && el.querySelector('.in-stage'), top = document.getElementById('top');
       if (this._inAnim) this._inAnim.forEach(a => { try { a.cancel(); } catch (e) {} });
@@ -1785,9 +1785,9 @@ class Component extends DCLogic {
   }
   _autoRun() {
     // Automatic intro: a 0→100% counter that follows the real page load (fonts, hero photo, window load),
-    // never faster than ~3.2s so the three lines can be read, never slower than ~7s.
+    // never faster than ~1.6s so the lines can be read, never slower than ~3.2s.
     this._autoIntro = true;
-    const t0 = performance.now(), MIN = 3200, MAX = 7000;
+    const t0 = performance.now(), MIN = 1600, MAX = 3200;
     let lf = 0; const mark = () => { lf++; };
     try { (window.__bsCMSP || Promise.resolve()).then(() => setTimeout(mark, 60)); } catch (e) { mark(); }
     try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mark); } catch (e) { mark(); }
@@ -1801,13 +1801,13 @@ class Component extends DCLogic {
       const el = now - t0;
       const pt = Math.min(1, el / MIN), pl = el > MAX ? 1 : Math.min(1, 0.25 + 0.75 * lf / 4);
       const target = ease(Math.min(pt, pl));
-      shown += (target - shown) * 0.12; if (target >= 1 && shown > 0.995) shown = 1;
+      shown += (target - shown) * 0.2; if (target >= 1 && shown > 0.995) shown = 1;
       const pc = Math.round(shown * 100);
       if (num && num._v !== pc) { num.textContent = pc; num._v = pc; }
       if (bar) bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
       const want = shown >= 0.8 ? 3 : shown >= 0.46 ? 2 : shown >= 0.1 ? 1 : 0;
       if (want > this._bt) this._beat(1, true);
-      if (shown >= 1) { done = true; setTimeout(() => { this._autoIntro = false; this._introFinish(false); }, 420); return; }
+      if (shown >= 1) { done = true; setTimeout(() => { this._autoIntro = false; this._introFinish(false); }, 160); return; }
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
