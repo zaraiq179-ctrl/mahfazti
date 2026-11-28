@@ -486,8 +486,8 @@ function hosList() { const b = BASE.hos || [], o = C.hosps || {}, ord = C.hospOr
 function renderHos() {
   const L0 = hosList();
   $('#hosList').innerHTML = L0.map((h, i) => `<div class="hr ${h.hidden ? 'off' : ''}" data-k="${esc(h.key)}" style="animation-delay:${i * 30}ms"><span class="hp">${h.img ? `<img src="${esc(imgSrc(h.img))}" alt="">` : esc(h.word)}</span>
-    <span class="ht"><b>${esc(L(h.name, 'ar'))}</b><small>${esc(L(h.city, 'ar'))}${h.img ? ' · فيها صورة' : ' · بدون صورة (تصميم)'}${h.hidden ? ' · مخفي' : ''}</small></span>
-    <span class="ha"><button class="ib" data-a="ph" title="تغيير الصورة">📷</button>${h.img ? '<button class="ib del" data-a="noph" title="حذف الصورة">✕</button>' : ''}<button class="ib" data-a="hide" title="إخفاء / إظهار">${h.hidden ? '👁' : '🚫'}</button><button class="ib" data-a="up" title="قبل">↑</button><button class="ib" data-a="down" title="بعد">↓</button></span></div>`).join('');
+    <span class="ht"><b>${esc(L(h.name, 'ar'))}</b><small>${esc(L(h.city, 'ar'))}${h.img ? ' · فيها صورة' : ' · بدون صورة (تصميم)'}${h.hidden ? ' · <b style="color:#DC2626">مخفي من الموقع</b>' : ''}</small></span>
+    <span class="ha"><button class="btn b-ghost" data-a="ph" style="height:38px;padding:0 14px;font-size:13px">📷 تغيير الصورة</button>${h.img ? '<button class="ib del" data-a="noph" title="حذف الصورة">✕</button>' : ''}<button class="btn ${h.hidden ? 'b-teal' : 'b-ghost'}" data-a="hide" style="height:38px;padding:0 14px;font-size:13px">${h.hidden ? 'إظهار بالموقع' : 'إخفاء من الموقع'}</button><button class="ib" data-a="up" title="قبل">↑</button><button class="ib" data-a="down" title="بعد">↓</button></span></div>`).join('');
 }
 function hosSet(k, patch) { C.hosps = C.hosps || {}; const o = C.hosps[k] = Object.assign({}, C.hosps[k] || {}, patch); Object.keys(o).forEach(x => { if (o[x] === undefined) delete o[x]; }); if (!Object.keys(o).length) delete C.hosps[k]; setDirty(); renderHos(); }
 $('#hosList').onclick = (e) => {

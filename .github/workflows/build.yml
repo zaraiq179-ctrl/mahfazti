@@ -29,6 +29,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
+      # deploy-pages sometimes can't see a just-uploaded artifact yet ("Found 0 artifacts"); give the API a moment
+      - name: Wait for the artifact to be listed
+        run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
 

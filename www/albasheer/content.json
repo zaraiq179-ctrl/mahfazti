@@ -159,28 +159,23 @@
  "hosps": {
   "artemis": {
    "img": "media/mx0sk6ruzv34.webp",
-   "credit": "",
-   "hidden": true
+   "credit": ""
   },
   "fortis": {
    "img": "media/mx0skibqtap9.webp",
-   "credit": "",
-   "hidden": true
+   "credit": ""
   },
   "medanta": {
    "img": "media/mx0sksovdf4x.webp",
-   "credit": "",
-   "hidden": true
+   "credit": ""
   },
   "apollo": {
    "img": "media/mx0sl2ir9mha.webp",
-   "credit": "",
-   "hidden": true
+   "credit": ""
   },
   "max": {
    "img": "media/mx0sldu6p6r9.webp",
-   "credit": "",
-   "hidden": true
+   "credit": ""
   }
  }
 }
