@@ -129,7 +129,7 @@
    "tr2": "Muayene 50$"
   }
  },
- "updated": "2026-11-28T17:39:25.084Z",
+ "updated": "2026-11-28T19:17:35.899Z",
  "stories": [
   {
    "q": "بصراحة تجربتي ويا شركة البشير كانت مريحة جداً، من أول التواصل ويّاهم لحد ما وصلنا للهند. كلشي كان مرتب ومنظم، والمتابعة مستمرة ويانا. أشكرهم على تعاونهم واهتمامهم.",
@@ -155,5 +155,27 @@
    "city": "",
    "treat": ""
   }
- ]
+ ],
+ "hosps": {
+  "artemis": {
+   "img": "media/mx0sk6ruzv34.webp",
+   "credit": ""
+  },
+  "fortis": {
+   "img": "media/mx0skibqtap9.webp",
+   "credit": ""
+  },
+  "medanta": {
+   "img": "media/mx0sksovdf4x.webp",
+   "credit": ""
+  },
+  "apollo": {
+   "img": "media/mx0sl2ir9mha.webp",
+   "credit": ""
+  },
+  "max": {
+   "img": "media/mx0sldu6p6r9.webp",
+   "credit": ""
+  }
+ }
 }
