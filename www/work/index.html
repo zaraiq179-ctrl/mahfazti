@@ -247,7 +247,7 @@ $("#yr").textContent=new Date().getFullYear();
 /* grid */
 $("#grid").innerHTML=P.map((p,i)=>`<button class="card rv${p.full?" full":""}${p.pano?" pano":""}" data-i="${i}">
   <div class="tx"><small>${p.t}</small><h3>${p.h}</h3></div><span class="more">القصة</span>
-  <div class="m"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${p.c}.mp4"></video>${p.v.length>1?`<span class="cnt">${p.v.length} فيديوهات</span>`:""}</div></button>`).join("");
+  <div class="m"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/p/${p.c}.mp4"></video>${p.v.length>1?`<span class="cnt">${p.v.length} فيديوهات</span>`:""}</div></button>`).join("");
 
 /* story words */
 $("#storyP").innerHTML=STORY.split(" ").map(w=>`<span class="${HL.includes(w)?"hl":""}">${w}</span>`).join(" ");
@@ -276,15 +276,12 @@ function glow(v,cv){const cx=cv.getContext("2d");let last=0,on=true;
   (function loop(t){requestAnimationFrame(loop);if(!on||v.paused||v.readyState<2||t-last<90)return;last=t;
     try{cx.globalAlpha=.35;cx.drawImage(v,0,0,cv.width,cv.height)}catch(e){}})(0)}
 if(!RM){glow($("#rv"),$("#glow"));glow($("#lbV"),$("#lbGlow"))}
-/* panorama card plays on its own when on screen */
-document.querySelectorAll(".card.pano").forEach(c=>{const v=c.querySelector("video");v.src=v.dataset.src;v.preload="auto";
-  new IntersectionObserver(e=>{if(e[0].isIntersecting){v.play().then(()=>c.classList.add("play")).catch(()=>{})}else v.pause()},{threshold:.3}).observe(c)});
+/* every card plays its preview on its own while it is on screen */
+const cardIO=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target,v=c.querySelector("video");
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("play")).catch(()=>{})}else{v.pause()}}),{threshold:.35});
+document.querySelectorAll(".card").forEach(c=>cardIO.observe(c));
 /* reel play/pause */
 $("#rbtn").onclick=()=>{const v=$("#rv");if(v.paused){v.play();$("#rIc").innerHTML='<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>'}else{v.pause();$("#rIc").innerHTML='<path d="M17 5v14L6 12z"/>'}};
-
-/* hover preview */
-if(matchMedia("(hover:hover)").matches)document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c._h||c.classList.contains("pano"))return;c._h=1;const v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("play")).catch(()=>{});
-  c.addEventListener("pointerleave",()=>{c._h=0;c.classList.remove("play");v.pause()},{once:true})});
 
 /* lightbox */
 let cur=null;
