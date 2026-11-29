@@ -49,7 +49,7 @@ jobs:
       - name: Bundle fonts for offline use
         run: node scripts/fonts.mjs
       - name: Keep only the app in the APK (other sites stay on the web)
-        run: rm -rf www/albasheer
+        run: rm -rf www/albasheer www/work
       - name: Bundle Capacitor runtime for plain HTML
         run: |
           mkdir -p www/cap
