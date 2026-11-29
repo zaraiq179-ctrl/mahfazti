@@ -4,271 +4,291 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Abdullah Basheer · Motion Designer</title>
-<meta name="description" content="موشن ديزاينر من العراق — إعلانات موشن، إنفوگرافيك، ريلز وأفكار إبداعية للشركات.">
-<meta name="theme-color" content="#0a0a0c">
-<meta property="og:type" content="website">
+<meta name="description" content="عبد الله بشير، موشن ديزاينر من العراق. فيديوهات موشن للشركات والمنتجات: أرقام تتحرك، إعلانات، وريلز.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Abdullah Basheer · Motion Designer">
 <meta property="og:image" content="media/reel.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0c;--bg2:#121216;--card:#16161b;--line:rgba(255,255,255,.08);--ink:#f4f4f6;--ink2:rgba(244,244,246,.62);--ink3:rgba(244,244,246,.38);--acc:#4d7cff;--acc2:#8fb0ff;--r:22px;--spring:cubic-bezier(.2,.9,.25,1)}
+:root{--bg:#fff;--soft:#f5f5f7;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--line:#d2d2d7;--acc:#0071e3;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.2,.9,.25,1.05)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .en,.num{font-family:"Inter","IBM Plex Sans Arabic",sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 img,video{display:block;max-width:100%}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 0 12px;transition:background .3s,backdrop-filter .3s}
-.nav.solid{background:rgba(10,10,12,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:.5px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:16px}
-.brand{font:700 17px "Inter","IBM Plex Sans Arabic";letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px var(--acc)}
-.nav nav{margin-inline-start:auto;display:flex;gap:4px}
-.nav nav a{padding:8px 12px;border-radius:99px;font-size:15px;color:var(--ink2);transition:color .2s,background .2s}
-.nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.nav .cta-s{background:var(--ink);color:#0a0a0c;padding:9px 16px;border-radius:99px;font-weight:600;font-size:15px}
-@media(max-width:720px){.nav nav{display:none}.nav .cta-s{margin-inline-start:auto}}
+.nav{position:fixed;inset:0 0 auto;z-index:30;height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08)}
+.nav .wrap{height:52px;display:flex;align-items:center;gap:22px}
+.brand{font:600 15px "Inter";letter-spacing:-.01em}
+.nav nav{margin-inline-start:auto;display:flex;gap:22px;font-size:14px;color:var(--ink2)}
+.nav nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;font-weight:500;transition:transform .5s var(--spring),background .2s,box-shadow .3s}
+.pill:active{transform:scale(.96)}
+.pill.s{height:30px;padding:0 14px;font-size:13px;background:var(--acc);color:#fff}
+.pill.b{height:48px;padding:0 24px;font-size:17px;background:var(--acc);color:#fff}
+.pill.b:hover{background:#0077ed;box-shadow:0 8px 24px -10px rgba(0,113,227,.6)}
+.pill.l{height:48px;padding:0 20px;font-size:17px;color:var(--acc)}
+.pill.l::after{content:"‹";font-size:22px;line-height:1;margin-top:-2px}
+@media(max-width:720px){.nav nav{display:none}.nav .pill.s{margin-inline-start:auto}}
 
 /* hero */
-.hero{position:relative;min-height:92svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.35) 0%,rgba(10,10,12,.2) 40%,rgba(10,10,12,.86) 78%,var(--bg) 100%)}
-.hero .wrap{padding:0 0 clamp(40px,8vh,88px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);padding:6px 12px 6px 14px;border:.5px solid var(--line);border-radius:99px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:#34d27a;box-shadow:0 0 10px #34d27a}
-h1{font-weight:700;font-size:clamp(44px,9vw,104px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 10px}
-h1 .en{display:block;font-size:.42em;font-weight:600;letter-spacing:-.02em;color:var(--ink2);margin-top:10px}
-.lead{max-width:560px;font-size:clamp(17px,2.2vw,20px);color:var(--ink2)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16px;transition:transform .35s var(--spring),background .2s}
-.btn:active{transform:scale(.96)}
-.btn.p{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px rgba(77,124,255,.8)}
-.btn.g{background:rgba(255,255,255,.09);border:.5px solid rgba(255,255,255,.14);backdrop-filter:blur(12px)}
-.btn svg{width:20px;height:20px}
+.hero{padding:calc(52px + env(safe-area-inset-top) + clamp(56px,10vw,120px)) 0 0;text-align:center}
+.eyebrow{font-size:clamp(17px,2vw,21px);font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+h1{font-size:clamp(46px,8.4vw,96px);line-height:1.04;font-weight:700;letter-spacing:-.025em;margin:10px auto 18px;max-width:12ch}
+.sub{font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:var(--ink2);max-width:30ch;margin:0 auto;font-weight:400}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:30px}
+.reel{width:min(1200px,100% - 24px);margin:clamp(48px,7vw,80px) auto 0;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;transform:scale(var(--rs,.94));transform-origin:50% 0;box-shadow:0 40px 80px -40px rgba(0,0,0,.35);will-change:transform}
+.reel video{width:100%;height:100%;object-fit:cover}
+.rbtn{position:absolute;inset-inline-start:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-content:center}
+.rbtn svg{width:14px;height:14px;fill:#fff}
 
-/* stats + clients */
-.strip{border-block:.5px solid var(--line);padding:26px 0;margin-top:8px}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:space-between}
-.strip small{color:var(--ink3);font-size:13px;letter-spacing:.02em}
-.clients{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;color:var(--ink2);font-size:16px}
-.clients span{white-space:nowrap}
+/* story (scroll-linked words) */
+.story{height:260vh;position:relative}
+.story .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.story p{font-size:clamp(30px,5.2vw,60px);line-height:1.22;font-weight:700;letter-spacing:-.02em;max-width:17ch;text-align:center;margin:0 auto}
+.story p span{color:#d2d2d7;transition:color .25s}
+.story p span.on{color:var(--ink)}
+.story p span.hl.on{color:var(--acc)}
 
-/* sections */
-section{padding:clamp(64px,10vw,120px) 0 0}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-h2{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:700}
-h2 .en{display:block;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:12px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.chip{height:38px;padding:0 16px;border-radius:99px;border:.5px solid var(--line);color:var(--ink2);font-size:15px;transition:all .25s}
-.chip.on{background:var(--ink);color:#0a0a0c;border-color:transparent;font-weight:600}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:.5px solid var(--line);padding:34px 0}
+.stat{text-align:center;padding:0 10px}
+.stat b{display:block;font:700 clamp(32px,4.6vw,52px)/1.1 "Inter","IBM Plex Sans Arabic";letter-spacing:-.03em}
+.stat span{font-size:15px;color:var(--ink2)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);row-gap:28px}}
 
-/* grid */
-.grid{columns:3 340px;column-gap:18px}
-.card{break-inside:avoid;margin-bottom:18px;display:block;width:100%;text-align:start;border-radius:var(--r);overflow:hidden;background:var(--card);position:relative;transform:translateZ(0);transition:transform .5s var(--spring),opacity .4s}
-.card.hide{display:none}
-.card:active{transform:scale(.98)}
-.card .m{position:relative;overflow:hidden;background:#000}
-.card .m img,.card .m video{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--spring),opacity .4s}
-.card .m video{position:absolute;inset:0;opacity:0}
+/* section heads */
+section{padding-top:clamp(80px,12vw,150px)}
+.sh{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+h2{font-size:clamp(36px,5.6vw,64px);line-height:1.08;font-weight:700;letter-spacing:-.025em}
+.sh p{color:var(--ink2);font-size:clamp(17px,2vw,21px);margin-top:10px}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--soft);border-radius:28px;overflow:hidden;text-align:start;display:flex;flex-direction:column;transition:transform .6s var(--spring)}
+.card.full{grid-column:1/-1}
+.card:active{transform:scale(.985)}
+.card .tx{padding:26px 28px 8px}
+.card .tx small{font-size:14px;color:var(--ink2);font-weight:500}
+.card .tx h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin:4px 0 0}
+.card .more{display:inline-flex;align-items:center;gap:4px;margin:10px 28px 22px;color:var(--acc);font-size:16px;font-weight:500}
+.card .more::after{content:"‹";font-size:20px;line-height:1;transition:transform .4s var(--spring)}
+.card:hover .more::after{transform:translateX(-4px)}
+.card .m{position:relative;margin-top:auto;aspect-ratio:4/5;overflow:hidden;background:#e8e8ed}
+.card.full .m{aspect-ratio:16/8}
+.card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .5s}
+.card .m video{opacity:0}
 .card.play .m video{opacity:1}
-@media(hover:hover){.card:hover .m img,.card:hover .m video{transform:scale(1.035)}}
-.card .m::after{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(transparent,rgba(0,0,0,.55) 45%,rgba(0,0,0,.85));pointer-events:none}
-.card .cnt{position:absolute;inset-inline-start:14px;top:14px;z-index:1;font:600 12px "Inter";padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);color:#fff}
-.card .cap{position:absolute;inset:auto 0 0;padding:18px 20px;padding-inline-end:76px;z-index:1}
-.card .cap b{display:block;font-size:20px;font-weight:700;line-height:1.25}
-.card .cap span{font-size:14px;color:rgba(255,255,255,.72)}
-.play-ic{position:absolute;inset-inline-end:16px;bottom:20px;z-index:1;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);display:grid;place-content:center;transition:transform .4s var(--spring),background .2s}
-.card:hover .play-ic{background:var(--acc);transform:scale(1.08)}
-.play-ic svg{width:16px;height:16px;fill:#fff;transform:scaleX(-1)}
+@media(hover:hover){.card:hover .m img,.card:hover .m video{transform:scale(1.03)}}
+.card .cnt{position:absolute;top:16px;inset-inline-start:16px;font:500 12px "IBM Plex Sans Arabic";padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);color:var(--ink)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.full .m{aspect-ratio:16/10}.card .m{aspect-ratio:4/5}}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.sv{background:var(--bg2);border:.5px solid var(--line);border-radius:var(--r);padding:26px 24px}
-.sv .ic{width:46px;height:46px;border-radius:14px;display:grid;place-content:center;background:rgba(77,124,255,.14);color:var(--acc2);margin-bottom:18px}
-.sv .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sv h3{font-size:20px;margin-bottom:6px}
-.sv p{color:var(--ink2);font-size:15.5px}
+/* make */
+.make{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mk{background:var(--soft);border-radius:28px;padding:34px 30px}
+.mk .ic{width:44px;height:44px;margin-bottom:22px;color:var(--acc)}
+.mk .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mk h3{font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
+.mk p{color:var(--ink2);font-size:16px}
+@media(max-width:820px){.make{grid-template-columns:1fr}}
 
-/* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
-.st{padding:24px;border-radius:var(--r);border:.5px solid var(--line);position:relative}
-.st::before{counter-increment:s;content:"0" counter(s);font:700 13px "Inter";color:var(--acc2);letter-spacing:.1em}
-.st h3{font-size:19px;margin:10px 0 4px}.st p{color:var(--ink2);font-size:15px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps::before{content:"";position:absolute;top:22px;inset-inline:6% 6%;height:2px;background:linear-gradient(to left,var(--acc) var(--sp,0%),var(--line) var(--sp,0%));border-radius:2px}
+.st{position:relative;text-align:center}
+.st i{display:grid;place-content:center;width:46px;height:46px;margin:0 auto 18px;border-radius:50%;background:#fff;border:2px solid var(--line);font:700 16px "Inter";font-style:normal;color:var(--ink3);transition:all .5s var(--spring)}
+.st.on i{border-color:var(--acc);background:var(--acc);color:#fff;transform:scale(1.06)}
+.st h3{font-size:20px;margin-bottom:6px}
+.st p{color:var(--ink2);font-size:15.5px;max-width:24ch;margin:0 auto}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{display:none}.st{display:grid;grid-template-columns:46px 1fr;gap:16px;text-align:start;align-items:start}.st i{margin:0}.st p{margin:0;max-width:none}}
 
 /* contact */
-.contact{margin:clamp(64px,10vw,120px) 0 0;padding:clamp(36px,6vw,64px);border-radius:32px;background:radial-gradient(120% 140% at 100% 0%,rgba(77,124,255,.35),transparent 55%),var(--bg2);border:.5px solid var(--line);display:grid;gap:26px}
-.contact h2{max-width:640px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.lk{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-radius:16px;background:rgba(255,255,255,.07);border:.5px solid var(--line);font-weight:600;transition:transform .35s var(--spring),background .2s}
-.lk:hover{background:rgba(255,255,255,.12)}.lk:active{transform:scale(.96)}
-.lk svg{width:20px;height:20px}
-.lk.wa{background:#1fae5b;border-color:transparent}
-footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink3);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.contact{margin-top:clamp(80px,12vw,150px);background:var(--soft);padding:clamp(70px,10vw,130px) 20px;text-align:center}
+.contact h2{font-size:clamp(40px,7vw,84px);max-width:13ch;margin:0 auto}
+.contact h2 em{font-style:normal;color:var(--acc)}
+.contact .cta{margin-top:34px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:22px;color:var(--ink2);font-size:16px}
+.links a:hover{color:var(--acc)}
+footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:50;display:none;background:rgba(5,5,7,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.lb.open{display:grid;grid-template-rows:auto 1fr auto}
-.lb .top{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 20px 10px}
-.lb .top b{font-size:18px}.lb .top span{color:var(--ink2);font-size:14px;display:block}
-.x{margin-inline-start:auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-content:center;flex:none}
-.x svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2}
-.stage{display:grid;place-items:center;padding:6px 16px;min-height:0}
-.stage video{max-width:100%;max-height:100%;border-radius:16px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
-.lb .bot{padding:10px 20px calc(env(safe-area-inset-bottom) + 18px)}
-.lb .desc{color:var(--ink2);font-size:15px;max-width:720px;margin-bottom:12px}
-.thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.thumbs::-webkit-scrollbar{display:none}
-.th{flex:none;height:76px;border-radius:12px;overflow:hidden;position:relative;opacity:.55;transition:opacity .2s,transform .35s var(--spring);outline:2px solid transparent;outline-offset:2px}
-.th.on{opacity:1;outline-color:var(--acc)}
-.th img{height:100%;width:auto}
-.th em{position:absolute;inset:auto 0 0;font:500 11px "IBM Plex Sans Arabic";font-style:normal;padding:12px 6px 4px;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb{position:fixed;inset:0;z-index:60;display:none;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);overflow-y:auto;overscroll-behavior:contain}
+.lb.open{display:block}
+.lb .in{min-height:100%;width:min(1180px,100% - 32px);margin:0 auto;padding:calc(env(safe-area-inset-top) + 70px) 0 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lb .vid{display:grid;place-items:center}
+.lb video{max-height:78vh;width:auto;max-width:100%;border-radius:22px;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.45)}
+.lb small{color:var(--ink2);font-size:15px;font-weight:500}
+.lb h3{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 18px}
+.lb .story-t p{font-size:18px;line-height:1.7;color:#424245;margin-bottom:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.tags span{font-size:13px;padding:5px 12px;border-radius:99px;background:var(--soft);color:var(--ink2)}
+.ths{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.ths::-webkit-scrollbar{display:none}
+.th{flex:none;width:92px;text-align:center;font-size:12px;color:var(--ink2)}
+.th img{width:92px;height:92px;object-fit:cover;border-radius:16px;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .4s var(--spring)}
+.th.on img{outline-color:var(--acc)}.th.on{color:var(--ink)}
+.x{position:fixed;top:calc(env(safe-area-inset-top) + 14px);inset-inline-end:18px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-content:center;z-index:2}
+.x svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2}
+@media(max-width:820px){.lb .in{grid-template-columns:1fr;align-items:start;padding-top:calc(env(safe-area-inset-top) + 64px)}.lb video{max-height:62vh}}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .9s var(--spring)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero video{display:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.reel{transform:none}.story{height:auto;padding:80px 0}.story .stick{position:static;height:auto}.story p span{color:var(--ink)}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top"><span class="dot"></span><span id="brandName"></span></a>
-  <nav><a href="#work">الأعمال</a><a href="#services">الخدمات</a><a href="#process">شلون أشتغل</a><a href="#contact">تواصل</a></nav>
-  <a class="cta-s" href="#contact">اطلب فيديو</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Abdullah Basheer</a>
+  <nav><a href="#work">الشغل</a><a href="#make">شنو أسوي</a><a href="#how">شلون أشتغل</a></nav>
+  <a class="pill s" id="navWa" href="#contact">تواصل</a>
 </div></header>
 
 <main id="top">
 <div class="hero">
-  <video id="reel" src="media/reel.mp4" poster="media/reel.webp" autoplay muted loop playsinline preload="auto"></video>
   <div class="wrap">
-    <span class="eyebrow rv"><i></i>متاح لمشاريع جديدة</span>
-    <h1 class="rv"><span id="heroName"></span><span class="en" id="heroEn"></span></h1>
-    <p class="lead rv">موشن ديزاينر من العراق، بخبرة +6 سنوات. أحوّل أفكار الشركات وأرقامها ومنتجاتها لفيديوهات تنشاف وتنتذكر: إعلانات موشن، إنفوگرافيك، ريلز، ومشاهد بالذكاء الاصطناعي.</p>
-    <div class="btns rv">
-      <a class="btn p" href="#work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 12 9 17V7z"/></svg>شوف الأعمال</a>
-      <a class="btn g" id="heroWa" href="#contact">تواصل واتساب</a>
-    </div>
+    <p class="eyebrow rv">عبد الله بشير · موشن ديزاينر</p>
+    <h1 class="rv">أخلي فكرتك تتحرك.</h1>
+    <p class="sub rv">صارلي أكثر من 6 سنين أسوي فيديوهات موشن لشركات ومنتجات بالعراق. بسيطة، واضحة، وتنحفظ.</p>
+    <div class="cta rv"><a class="pill b" href="#work">شوف الشغل</a><a class="pill l waLink" href="#contact">احچي وياي</a></div>
   </div>
+  <div class="reel" id="reel"><video id="rv" src="media/reel.mp4" poster="media/reel.webp" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="rbtn" id="rbtn" aria-label="إيقاف"><svg viewBox="0 0 24 24" id="rIc"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div>
 </div>
 
-<div class="strip"><div class="wrap">
-  <small>اشتغلت لقطاعات</small>
-  <div class="clients"><span>مصارف وتأمين</span><span>طاقة وأجهزة كهربائية</span><span>منتجات غذائية</span><span>عقارات</span><span>تعليم</span><span>وكالات تسويق</span></div>
+<div class="story" id="story"><div class="stick"><div class="wrap"><p id="storyP"></p></div></div></div>
+
+<div class="wrap"><div class="stats rv" id="stats">
+  <div class="stat"><b class="num" data-to="6" data-pre="+">0</b><span>سنين بالموشن</span></div>
+  <div class="stat"><b class="num" data-to="6">0</b><span>قطاعات اشتغلت وياها</span></div>
+  <div class="stat"><b class="num" data-to="2">0</b><span>تعديلات مشمولة بكل فيديو</span></div>
+  <div class="stat"><b class="num" data-to="3">0</b><span>مقاسات: ريل، يوتيوب، شاشة</span></div>
 </div></div>
 
 <section id="work" class="wrap">
-  <div class="sh rv"><h2><span class="en">Selected work</span>أعمال مختارة</h2>
-    <div class="filters" id="filters"></div></div>
+  <div class="sh rv"><h2>الشغل.</h2><p>كل فيديو وراه قصة صغيرة. اضغط وشوفها.</p></div>
   <div class="grid" id="grid"></div>
 </section>
 
-<section id="services" class="wrap">
-  <div class="sh rv"><h2><span class="en">Services</span>شنو أسوي</h2></div>
-  <div class="svc">
-    <div class="sv rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>إنفوگرافيك وبيانات</h3><p>أرقام الشركة وتقاريرها ونموّها بموشن واضح يفهمه أي واحد، للسوشال والشاشات والمؤتمرات.</p></div>
-    <div class="sv rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>إعلانات منتجات</h3><p>المنتج يطلع بأحسن صورة: حركة كاميرا، نصوص قوية، وتصميم يناسب هوية البراند.</p></div>
-    <div class="sv rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>ريلز وسوشال</h3><p>ريلز عمودية سريعة، نصوص متحركة على كلام المقدم، ومونتاج يخلي الناس تكمل للآخر.</p></div>
-    <div class="sv rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>مشاهد بالذكاء الاصطناعي</h3><p>بيئات ولقطات سينمائية للمنتج بدون تصوير، مدموجة ويا الموشن والهوية.</p></div>
+<section id="make" class="wrap">
+  <div class="sh rv"><h2>شنو أسوي.</h2></div>
+  <div class="make">
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/></svg></div><h3>أرقام تتحرك</h3><p>تقارير، نمو، نسب. أخليها فيديو ينفهم بثانيتين، حتى لو على شاشة بمول.</p></div>
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div><h3>إعلانات منتجات</h3><p>المنتج هو البطل. فكرة وحدة واضحة، وكل حركة تخدمها.</p></div>
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 6h4"/></svg></div><h3>ريلز ويا مقدّم</h3><p>المقدّم يحچي، والكلمة المهمة تطلع وياه. يفهمها اللي يتفرج بدون صوت.</p></div>
   </div>
 </section>
 
-<section id="process" class="wrap">
-  <div class="sh rv"><h2><span class="en">Process</span>شلون أشتغل</h2></div>
-  <div class="steps">
-    <div class="st rv"><h3>نحچي عن الفكرة</h3><p>تكلّي شنو تريد، ومنو جمهورك، ووين راح ينعرض الفيديو.</p></div>
-    <div class="st rv"><h3>سكربت وستوري بورد</h3><p>أرتبلك الفكرة مشهد مشهد وتوافق عليها قبل ما أبدي.</p></div>
-    <div class="st rv"><h3>التنفيذ</h3><p>موشن، صوت، ومونتاج. تستلم نسخة أولى وتعدّل عليها مرتين.</p></div>
-    <div class="st rv"><h3>التسليم</h3><p>كل المقاسات اللي تحتاجها: ريلز، يوتيوب، شاشات عرض.</p></div>
+<section id="how" class="wrap">
+  <div class="sh rv"><h2>شلون أشتغل.</h2><p>أربع خطوات، وانت وياي بكل وحدة.</p></div>
+  <div class="steps" id="steps">
+    <div class="st rv"><i>1</i><div><h3>نحچي</h3><p>تكلّي شنو تريد ومنو راح يشوفه. أسألك هواية، لأن هنا ينحسم نص الشغل.</p></div></div>
+    <div class="st rv"><i>2</i><div><h3>أرسم الفكرة</h3><p>أرتبلك الفيديو مشهد مشهد، وما أبدي حتى توافق.</p></div></div>
+    <div class="st rv"><i>3</i><div><h3>أشتغل</h3><p>موشن وصوت ومونتاج. توصلك أول نسخة، وتعدّل مرتين براحتك.</p></div></div>
+    <div class="st rv"><i>4</i><div><h3>تستلم</h3><p>بكل المقاسات اللي تحتاجها، جاهز للنشر.</p></div></div>
   </div>
 </section>
 
-<div class="wrap"><div class="contact rv" id="contact">
-  <h2><span class="en">Let's work together</span>عندك فكرة؟ خلي نسويها فيديو.</h2>
-  <div class="links" id="links"></div>
+<div class="contact" id="contact">
+  <h2 class="rv">عندك فكرة؟<br><em>خل نسويها واقع.</em></h2>
+  <div class="cta rv"><a class="pill b waLink" href="#" target="_blank" rel="noopener">احچي وياي واتساب</a></div>
+  <div class="links rv" id="links"></div>
 </div>
-<footer><span id="foot"></span><span class="en">Motion Design · Iraq</span></footer></div>
+<div class="wrap"><footer><span>© <span class="num" id="yr"></span> عبد الله بشير</span><span class="en">Motion Designer · Iraq</span></footer></div>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true">
-  <div class="top"><div><b id="lbT"></b><span id="lbK"></span></div><button class="x" id="lbX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="stage"><video id="lbV" controls playsinline></video></div>
-  <div class="bot"><p class="desc" id="lbD"></p><div class="thumbs" id="lbTh"></div></div>
+  <button class="x" id="lbX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="in">
+    <div class="vid"><video id="lbV" controls playsinline></video></div>
+    <div><small id="lbK"></small><h3 id="lbT"></h3><div class="tags" id="lbTags"></div><div class="story-t" id="lbS"></div><div class="ths" id="lbTh"></div></div>
+  </div>
 </div>
 
 <script>
-/* ======= عدّل معلوماتك هنا ======= */
-const ME={
-  nameAr:"عبد الله بشير",
-  nameEn:"Abdullah Basheer",
-  whatsapp:"9647714447806",
-  email:"abodybasheer.90@gmail.com",
-  instagram:"abdullah_iq_1",
-  linkedin:""             // الرابط الكامل
-};
-/* ================================== */
-const W={"v01":2.46,"v02":2.46,"v03":2.46,"v04":2.46,"v08":4.25,"v07":1.78,"v18":1.78};
-const ar=v=>W[v]||0.5625;
+const ME={whatsapp:"9647714447806",email:"abodybasheer.90@gmail.com",instagram:"abdullah_iq_1",linkedin:""};
 const P=[
- {t:"شركة مالية ومصرفية",k:"إنفوگرافيك · بيانات متحركة · شاشة عرض عريضة",g:["corp"],c:"v02",d:"سلسلة فيديوهات تشرح نمو الشركة وأرقامها وشهاداتها الدولية بموشن بيانات واضح، مصممة لشاشة عرض عريضة بمول تجاري.",v:[["v04","نمو الأداء المالي"],["v02","حصة المصارف"],["v03","الشهادات الدولية"],["v01","رؤية وطنية"],["v08","شاشة المول"]]},
- {t:"علامة طاقة وأجهزة كهربائية",k:"إعلانات منتجات · AI · ريلز",g:["product","ai","reel"],c:"v17",d:"إعلانات لأجهزة الإنفيرتر والـ UPS ومثبتات الفولتية: مشاهد مولّدة بالذكاء الاصطناعي، موشن تقني، وريل توعوي ويا مقدّم.",v:[["v17","Modular UPS"],["v06","الإنفيرتر الجديد"],["v14","هايبرد IP66"],["v05","شلون تعرف المقلّد"],["v16","تيزر مثبت الفولتية"]]},
- {t:"علامة رز",k:"أفكار إبداعية · موشن منتج",g:["product","ai"],c:"v11",d:"فكرتين قصيرة للسوشال تخلي المنتج هو البطل: كيس الرز بطل كل لمّة، وصحن ينعض من كثر الطعم.",v:[["v11","بطل كل لمّة"],["v10","طعم خيالي"]]},
- {t:"مجمع سكني",k:"ريل عقاري · نصوص متحركة",g:["reel"],c:"v15",d:"ريل عمودي لمشروع سكني: كلام المقدّمة يتحول لنصوص وأرقام متحركة ويا لقطات المشروع.",v:[["v15","مطلعلك بالصدفة"]]},
- {t:"مدرسة أعمال للأطفال",k:"فيديو تعريفي · إنگليزي",g:["corp"],c:"v07",d:"فيديو تعريفي بالإنگليزي، يمزج الصور والإنفوگرافيك والرسوم.",v:[["v07","Brand film"]]},
- {t:"وكالة تسويق",k:"مونتاج فني · ستايل هافتون",g:["reel"],c:"v18",d:"مونتاج بأسلوب فني جريء: هافتون، تقطيع إيقاعي، ومؤثرات تخلي اللقطات العادية تطلع مختلفة.",v:[["v18","Editorial edit"]]},
- {t:"علامة شاي ومنتجات",k:"موشن منتج · AI",g:["product","ai"],c:"v12",d:"موشن لمنتجات العلامة: تشكيلة الشاي، ومشهد AI سينمائي لنكهة جديدة.",v:[["v12","تشكيلة الشاي"],["v09","مشهد AI"],["v13","نكهة جديدة"]]}
+ {t:"شركة مالية ومصرفية",h:"خمس سنين من الأرقام، على شاشة مول.",k:["إنفوگرافيك","شاشة عريضة","سلسلة 5 فيديوهات"],c:"v02",full:1,
+  s:["الشركة عندها أرقام نمو لخمس سنين، والمطلوب تنعرض على شاشة عريضة بمول. الناس هناك ماشية، وكل واحد يباوع ثانيتين بالكثير.","فخليت كل رقم يطلع لحاله ويكبر ويا الخط، حتى العين تتبعه بدون ما تقرا. وكل فيديو بالسلسلة أخذ ستايل مختلف، بس كلهم بنفس الهوية."],
+  v:[["v04","نمو الأداء"],["v02","حصة المصارف"],["v03","الشهادات"],["v01","رؤية وطنية"],["v08","على شاشة المول"]]},
+ {t:"علامة طاقة وأجهزة كهربائية",h:"لما كلشي يوكف، هذا ما يوكف.",k:["إعلان منتج","ريل ويا مقدّم"],c:"v17",
+  s:["جهاز UPS بالكاميرا مجرد صندوق. فبنيت القصة حواليه: الضوء ينطفي، وكلشي يوكف… إلا هو.","وبالريل اللي بيه المقدّم، الكلمة المهمة تطلع جنبه بنفس اللحظة اللي يكولها."],
+  v:[["v17","Modular UPS"],["v14","هايبرد IP66"],["v05","شلون تعرف المقلّد"]]},
+ {t:"علامة رز",h:"فكرة وحدة، عشر ثواني.",k:["فكرة إبداعية","سوشال"],c:"v11",
+  s:["إعلان السوشال عنده ثانية وحدة حتى يوكّف السكرول. فما شرحت شي: الكيس لابس عباية بطل، والصحن ينعض من الطعم.","تضحك، تفهم، وتتذكر الاسم."],
+  v:[["v11","بطل كل لمّة"],["v10","طعم خيالي"]]},
+ {t:"مجمع سكني",h:"كل رقم يطلع ويا الكلمة.",k:["ريل عقاري","نصوص متحركة"],c:"v15",
+  s:["المقدّمة تحچي عن المشروع، وشغلي إن كل معلومة تكولها تطلع على الشاشة بنفس اللحظة.","المونتاج سريع، بس ولا كلمة تضيع."],
+  v:[["v15","مطلعلك بالصدفة"]]},
+ {t:"علامة شاي",h:"أربع نكهات بعشر ثواني.",k:["موشن منتج"],c:"v12",
+  s:["أربع نكهات، وكل وحدة إلها لون وخلفية. الانتقال بيناتهن على نفس الحركة، فالعين ما تضيع والفيديو يبقى خفيف."],
+  v:[["v12","التشكيلة"]]},
+ {t:"وكالة تسويق",h:"لقطات عادية، ستايل مو عادي.",k:["مونتاج فني"],c:"v18",full:1,
+  s:["اللقطات جانت عادية، والمطلوب شي يوكّف السكرول. استخدمت هافتون وألوان قوية، وقطّعت على الإيقاع، حتى كل لقطة تحسها ضربة."],
+  v:[["v18","Editorial edit"]]}
 ];
-const F=[["all","الكل"],["corp","شركات وبيانات"],["product","منتجات"],["reel","ريلز"],["ai","ذكاء اصطناعي"]];
-const $=s=>document.querySelector(s);
-const ic={wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
- mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
- li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>'};
-function setup(){
-  $("#brandName").textContent=ME.nameEn;$("#heroName").textContent=ME.nameAr;$("#heroEn").textContent=ME.nameEn;
-  document.title=ME.nameEn+" · Motion Designer";$("#foot").textContent="© "+new Date().getFullYear()+" "+ME.nameAr;
-  const wa=ME.whatsapp?"https://wa.me/"+ME.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent("هلا، شفت أعمالك وأريد أسأل عن فيديو"):"";
-  if(wa)$("#heroWa").href=wa;else $("#heroWa").href="#contact";
-  const L=[];
-  if(wa)L.push(`<a class="lk wa" href="${wa}" target="_blank" rel="noopener">${ic.wa}واتساب</a>`);
-  if(ME.email)L.push(`<a class="lk" href="mailto:${ME.email}">${ic.mail}<span class="en">${ME.email}</span></a>`);
-  if(ME.instagram)L.push(`<a class="lk" href="https://instagram.com/${ME.instagram}" target="_blank" rel="noopener">${ic.ig}<span class="en">@${ME.instagram}</span></a>`);
-  if(ME.linkedin)L.push(`<a class="lk" href="${ME.linkedin}" target="_blank" rel="noopener">${ic.li}<span class="en">LinkedIn</span></a>`);
-  $("#links").innerHTML=L.join("")||`<p style="color:var(--ink2)">روابط التواصل تنضاف هنا.</p>`;
-}
-function grid(){
-  $("#filters").innerHTML=F.map((f,i)=>`<button class="chip${i?"":" on"}" data-f="${f[0]}">${f[1]}</button>`).join("");
-  $("#grid").innerHTML=P.map((p,i)=>{const a=ar(p.c),ratio=a>1.5?"16/10":"4/5";
-    return `<button class="card rv" data-i="${i}" data-g="${p.g.join(" ")}"><div class="m" style="aspect-ratio:${ratio}"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${p.c}.mp4"></video></div>
-    ${p.v.length>1?`<span class="cnt">${p.v.length} فيديو</span>`:""}<div class="cap"><b>${p.t}</b><span>${p.k}</span></div><span class="play-ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`}).join("");
-}
-document.addEventListener("click",e=>{
-  const f=e.target.closest("[data-f]");if(f){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===f));const k=f.dataset.f;
-    document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",k!=="all"&&!c.dataset.g.split(" ").includes(k)));return}
-  const c=e.target.closest(".card");if(c)openLb(+c.dataset.i);
-  const t=e.target.closest(".th");if(t)playIn(+t.dataset.j);
-});
-/* hover preview on desktop */
+const STORY="كل فيديو يبدي بسؤال واحد: شنو الشي الوحيد اللي لازم يتذكره اللي يتفرج؟ بعدها كل حركة، وكل لون، وكل ثانية، تخدم هالشي بس.";
+const HL=["بسؤال","واحد:","بس."];
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* contact */
+const wa="https://wa.me/"+ME.whatsapp+"?text="+encodeURIComponent("هلا عبد الله، شفت شغلك وأريد أسأل عن فيديو");
+document.querySelectorAll(".waLink").forEach(a=>{a.href=wa;a.target="_blank";a.rel="noopener"});$("#navWa").href=wa;$("#navWa").target="_blank";
+$("#links").innerHTML=[`<a href="mailto:${ME.email}" class="en">${ME.email}</a>`,`<a href="https://instagram.com/${ME.instagram}" target="_blank" rel="noopener" class="en">@${ME.instagram}</a>`,ME.linkedin?`<a href="${ME.linkedin}" target="_blank" rel="noopener" class="en">LinkedIn</a>`:""].join("");
+$("#yr").textContent=new Date().getFullYear();
+
+/* grid */
+$("#grid").innerHTML=P.map((p,i)=>`<button class="card rv${p.full?" full":""}" data-i="${i}">
+  <div class="tx"><small>${p.t}</small><h3>${p.h}</h3></div><span class="more">القصة</span>
+  <div class="m"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${p.c}.mp4"></video>${p.v.length>1?`<span class="cnt">${p.v.length} فيديوهات</span>`:""}</div></button>`).join("");
+
+/* story words */
+$("#storyP").innerHTML=STORY.split(" ").map(w=>`<span class="${HL.includes(w)?"hl":""}">${w}</span>`).join(" ");
+const words=[...document.querySelectorAll("#storyP span")];
+
+/* scroll-linked: reel scale, story words, steps line */
+const reel=$("#reel"),story=$("#story"),steps=$("#steps"),stEls=[...document.querySelectorAll(".st")];
+let tick=false;
+function onScroll(){tick=false;const vh=innerHeight;
+  const r=reel.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));reel.style.setProperty("--rs",(.94+.06*p).toFixed(4));
+  const s=story.getBoundingClientRect(),sp=Math.min(1,Math.max(0,-s.top/(s.height-vh)));const n=Math.round(sp*1.15*words.length);
+  words.forEach((w,i)=>w.classList.toggle("on",i<n));
+  const t=steps.getBoundingClientRect(),tp=Math.min(1,Math.max(0,(vh*.75-t.top)/(t.height+vh*.2)));
+  steps.style.setProperty("--sp",(tp*100).toFixed(1)+"%");stEls.forEach((e,i)=>e.classList.toggle("on",tp>=(i/(stEls.length-1))*.92));}
+if(!RM){addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll()}else{words.forEach(w=>w.classList.add("on"));stEls.forEach(e=>e.classList.add("on"))}
+
+/* reveal + count-up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("in");io.unobserve(el);
+  if(el.id==="stats")el.querySelectorAll("[data-to]").forEach(b=>{const to=+b.dataset.to,pre=b.dataset.pre||"",t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=pre+v;if(k<1)requestAnimationFrame(f)};RM?b.textContent=pre+to:requestAnimationFrame(f)})}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv").forEach((el,i)=>{if(el.classList.contains("card")||el.classList.contains("mk"))el.style.transitionDelay=((i%2)*90)+"ms";io.observe(el)});
+
+/* reel play/pause */
+$("#rbtn").onclick=()=>{const v=$("#rv");if(v.paused){v.play();$("#rIc").innerHTML='<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>'}else{v.pause();$("#rIc").innerHTML='<path d="M17 5v14L6 12z"/>'}};
+
+/* hover preview */
 if(matchMedia("(hover:hover)").matches)document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c._h)return;c._h=1;const v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("play")).catch(()=>{});
   c.addEventListener("pointerleave",()=>{c._h=0;c.classList.remove("play");v.pause()},{once:true})});
+
+/* lightbox */
 let cur=null;
-function openLb(i){cur=P[i];$("#lbT").textContent=cur.t;$("#lbK").textContent=cur.k;$("#lbD").textContent=cur.d;
-  $("#lbTh").innerHTML=cur.v.length>1?cur.v.map((x,j)=>`<button class="th" data-j="${j}"><img src="media/${x[0]}.webp" alt=""><em>${x[1]}</em></button>`).join(""):"";
-  $("#lb").classList.add("open");document.body.style.overflow="hidden";$("#reel").pause();playIn(0);history.pushState({lb:1},"")}
-function playIn(j){const v=$("#lbV"),x=cur.v[j];v.src="media/"+x[0]+".mp4";v.poster="media/"+x[0]+".webp";v.muted=false;v.play().catch(()=>{v.muted=true;v.play()});
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)return openLb(+c.dataset.i);const t=e.target.closest(".th");if(t)play(+t.dataset.j)});
+function openLb(i){cur=P[i];$("#lbK").textContent=cur.t;$("#lbT").textContent=cur.h;$("#lbTags").innerHTML=cur.k.map(x=>`<span>${x}</span>`).join("");
+  $("#lbS").innerHTML=cur.s.map(x=>`<p>${x}</p>`).join("");
+  $("#lbTh").innerHTML=cur.v.length>1?cur.v.map((x,j)=>`<button class="th" data-j="${j}"><img src="media/${x[0]}.webp" alt="">${x[1]}</button>`).join(""):"";
+  $("#lb").classList.add("open");$("#lb").scrollTop=0;document.body.style.overflow="hidden";$("#rv").pause();play(0);history.pushState({lb:1},"");
+  if(!RM)$("#lb .in").animate([{opacity:0,transform:"translateY(24px) scale(.98)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"})}
+function play(j){const v=$("#lbV"),x=cur.v[j];v.poster="media/"+x[0]+".webp";v.src="media/"+x[0]+".mp4";v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
   document.querySelectorAll(".th").forEach((t,k)=>t.classList.toggle("on",k===j))}
-function closeLb(){const v=$("#lbV");v.pause();v.removeAttribute("src");v.load();$("#lb").classList.remove("open");document.body.style.overflow="";$("#reel").play().catch(()=>{})}
+function closeLb(){const v=$("#lbV");v.pause();v.removeAttribute("src");v.load();$("#lb").classList.remove("open");document.body.style.overflow="";$("#rv").play().catch(()=>{})}
 $("#lbX").onclick=()=>history.state&&history.state.lb?history.back():closeLb();
 addEventListener("popstate",()=>{if($("#lb").classList.contains("open"))closeLb()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#lb").classList.contains("open"))$("#lbX").click()});
-$("#lb").addEventListener("click",e=>{if(e.target.classList.contains("stage"))$("#lbX").click()});
-/* nav + reveal */
-const nav=$("#nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
-setup();grid();
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains("card")?(i%3)*70:0)+"ms";io.observe(el)});
 </script>
 </body>
 </html>
