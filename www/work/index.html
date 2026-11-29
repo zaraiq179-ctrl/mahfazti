@@ -42,7 +42,11 @@ img,video{display:block;max-width:100%}
 h1{font-size:clamp(46px,8.4vw,96px);line-height:1.32;font-weight:700;letter-spacing:-.025em;margin:10px auto 18px;max-width:12ch}
 .sub{font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:var(--ink2);max-width:30ch;margin:0 auto;font-weight:400}
 .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:30px}
-.reel{width:min(1200px,100% - 24px);margin:clamp(48px,7vw,80px) auto 0;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;transform:scale(var(--rs,.94));transform-origin:50% 0;box-shadow:0 40px 80px -40px rgba(0,0,0,.35);will-change:transform}
+.reelwrap{position:relative;isolation:isolate;width:min(1200px,100% - 24px);margin:clamp(56px,8vw,96px) auto 0;transform:scale(var(--rs,.94));transform-origin:50% 0;will-change:transform}
+.reel{border-radius:clamp(18px,2.4vw,30px);overflow:hidden;background:#000;aspect-ratio:16/9;position:relative;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
+.glow{position:absolute;z-index:-1;left:-5%;top:-7%;width:110%;height:114%;filter:blur(clamp(36px,6vw,80px)) saturate(1.6);opacity:.75;pointer-events:none;transition:opacity 1s}
+.lb .vid{position:relative;isolation:isolate}
+.lb .glow{opacity:.6}
 .reel video{width:100%;height:100%;object-fit:cover}
 .rbtn{position:absolute;inset-inline-start:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-content:center}
 .rbtn svg{width:14px;height:14px;fill:#fff}
@@ -81,12 +85,13 @@ h2{font-size:clamp(36px,5.6vw,64px);line-height:1.3;font-weight:700;letter-spaci
 .card:hover .more::after{transform:translateX(-4px)}
 .card .m{position:relative;margin-top:auto;aspect-ratio:4/5;overflow:hidden;background:#e8e8ed}
 .card.full .m{aspect-ratio:16/8}
+.card.pano .m{aspect-ratio:4.25/1;background:#111}
 .card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .5s}
 .card .m video{opacity:0}
 .card.play .m video{opacity:1}
 @media(hover:hover){.card:hover .m img,.card:hover .m video{transform:scale(1.03)}}
 .card .cnt{position:absolute;top:16px;inset-inline-start:16px;font:500 12px "IBM Plex Sans Arabic";padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);color:var(--ink)}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card.full .m{aspect-ratio:16/10}.card .m{aspect-ratio:4/5}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.full .m{aspect-ratio:16/10}.card .m{aspect-ratio:4/5}.card.pano .m{aspect-ratio:2.4/1}}
 
 /* make */
 .make{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -157,8 +162,8 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
     <p class="sub rv">أكثر من 6 سنين خبرة بالموشن گرافيك والمونتاج والهوية البصرية، ويا شركات وعلامات تجارية وين ما تكون.</p>
     <div class="cta rv"><a class="pill b" href="#work">شوف الشغل</a><a class="pill l waLink" href="#contact">احچي وياي</a></div>
   </div>
-  <div class="reel" id="reel"><video id="rv" src="media/reel.mp4" poster="media/reel.webp" autoplay muted loop playsinline preload="metadata"></video>
-    <button class="rbtn" id="rbtn" aria-label="إيقاف"><svg viewBox="0 0 24 24" id="rIc"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div>
+  <div class="reelwrap" id="reel"><canvas class="glow" id="glow" width="48" height="27" aria-hidden="true"></canvas><div class="reel"><video id="rv" src="media/reel.mp4" poster="media/reel.webp" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="rbtn" id="rbtn" aria-label="إيقاف"><svg viewBox="0 0 24 24" id="rIc"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div></div>
 </div>
 
 <div class="story" id="story"><div class="stick"><div class="wrap"><p id="storyP"></p></div></div></div>
@@ -199,7 +204,7 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 <div class="lb" id="lb" role="dialog" aria-modal="true">
   <button class="x" id="lbX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="in">
-    <div class="vid"><video id="lbV" controls playsinline></video></div>
+    <div class="vid"><canvas class="glow" id="lbGlow" width="48" height="27" aria-hidden="true"></canvas><video id="lbV" controls playsinline></video></div>
     <div><small id="lbK"></small><h3 id="lbT"></h3><div class="tags" id="lbTags"></div><div class="story-t" id="lbS"></div><div class="ths" id="lbTh"></div></div>
   </div>
 </div>
@@ -207,9 +212,9 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 <script>
 const ME={whatsapp:"9647714447806",email:"abodybasheer.90@gmail.com",instagram:"abdullah_iq_1",linkedin:""};
 const P=[
- {t:"شركة مالية ومصرفية",h:"خمس سنين من الأرقام، على شاشة مول.",k:["إنفوگرافيك","شاشة عريضة","سلسلة 5 فيديوهات"],c:"v02",full:1,
+ {t:"شركة مالية ومصرفية",h:"خمس سنين من الأرقام، على شاشة مول.",k:["إنفوگرافيك","شاشة عريضة","سلسلة 5 فيديوهات"],c:"v08",full:1,pano:1,
   s:["الشركة عندها أرقام نمو لخمس سنين، والمطلوب تنعرض على شاشة عريضة بمول. الناس هناك ماشية، وكل واحد يباوع ثانيتين بالكثير.","فخليت كل رقم يطلع لحاله ويكبر ويا الخط، حتى العين تتبعه بدون ما تقرا. وكل فيديو بالسلسلة أخذ ستايل مختلف، بس كلهم بنفس الهوية."],
-  v:[["v04","نمو الأداء"],["v02","حصة المصارف"],["v03","الشهادات"],["v01","رؤية وطنية"],["v08","على شاشة المول"]]},
+  v:[["v08","على شاشة المول"],["v04","نمو الأداء"],["v02","حصة المصارف"],["v03","الشهادات"],["v01","رؤية وطنية"]]},
  {t:"علامة طاقة وأجهزة كهربائية",h:"لما كلشي يوكف، هذا ما يوكف.",k:["إعلان منتج","ريل ويا مقدّم"],c:"v17",
   s:["جهاز UPS بالكاميرا مجرد صندوق. فبنيت القصة حواليه: الضوء ينطفي، وكلشي يوكف… إلا هو.","وبالريل اللي بيه المقدّم، الكلمة المهمة تطلع جنبه بنفس اللحظة اللي يكولها."],
   v:[["v17","Modular UPS"],["v14","هايبرد IP66"],["v05","شلون تعرف المقلّد"]]},
@@ -237,7 +242,7 @@ $("#links").innerHTML=[`<a href="mailto:${ME.email}" class="en">${ME.email}</a>`
 $("#yr").textContent=new Date().getFullYear();
 
 /* grid */
-$("#grid").innerHTML=P.map((p,i)=>`<button class="card rv${p.full?" full":""}" data-i="${i}">
+$("#grid").innerHTML=P.map((p,i)=>`<button class="card rv${p.full?" full":""}${p.pano?" pano":""}" data-i="${i}">
   <div class="tx"><small>${p.t}</small><h3>${p.h}</h3></div><span class="more">القصة</span>
   <div class="m"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${p.c}.mp4"></video>${p.v.length>1?`<span class="cnt">${p.v.length} فيديوهات</span>`:""}</div></button>`).join("");
 
@@ -262,11 +267,20 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     const f=t=>{const k=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=pre+v;if(k<1)requestAnimationFrame(f)};RM?b.textContent=pre+to:requestAnimationFrame(f)})}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".rv").forEach((el,i)=>{if(el.classList.contains("card")||el.classList.contains("mk"))el.style.transitionDelay=((i%2)*90)+"ms";io.observe(el)});
 
+/* ambient glow: the video's own colours spill softly past its edges */
+function glow(v,cv){const cx=cv.getContext("2d");let last=0,on=true;
+  const io2=new IntersectionObserver(e=>{on=e[0].isIntersecting},{threshold:0});io2.observe(cv.parentElement);
+  (function loop(t){requestAnimationFrame(loop);if(!on||v.paused||v.readyState<2||t-last<90)return;last=t;
+    try{cx.globalAlpha=.35;cx.drawImage(v,0,0,cv.width,cv.height)}catch(e){}})(0)}
+if(!RM){glow($("#rv"),$("#glow"));glow($("#lbV"),$("#lbGlow"))}
+/* panorama card plays on its own when on screen */
+document.querySelectorAll(".card.pano").forEach(c=>{const v=c.querySelector("video");v.src=v.dataset.src;v.preload="auto";
+  new IntersectionObserver(e=>{if(e[0].isIntersecting){v.play().then(()=>c.classList.add("play")).catch(()=>{})}else v.pause()},{threshold:.3}).observe(c)});
 /* reel play/pause */
 $("#rbtn").onclick=()=>{const v=$("#rv");if(v.paused){v.play();$("#rIc").innerHTML='<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>'}else{v.pause();$("#rIc").innerHTML='<path d="M17 5v14L6 12z"/>'}};
 
 /* hover preview */
-if(matchMedia("(hover:hover)").matches)document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c._h)return;c._h=1;const v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("play")).catch(()=>{});
+if(matchMedia("(hover:hover)").matches)document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c._h||c.classList.contains("pano"))return;c._h=1;const v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("play")).catch(()=>{});
   c.addEventListener("pointerleave",()=>{c._h=0;c.classList.remove("play");v.pause()},{once:true})});
 
 /* lightbox */
