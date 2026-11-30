@@ -145,12 +145,37 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.reel{transform:none}.story{height:auto;padding:80px 0}.story .stick{position:static;height:auto}.story p span{color:var(--ink)}html{scroll-behavior:auto}}
+
+.card .tx{padding-bottom:26px}
+.me{margin-top:clamp(90px,13vw,160px);overflow:hidden}
+.me .eyebrow{margin-bottom:6px}
+.slides{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc((100vw - 1120px)/2)) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 min(78vw,520px);scroll-snap-align:center;background:var(--soft);border-radius:32px;padding:clamp(30px,4vw,48px);min-height:clamp(320px,42vw,420px);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.sl::before{content:"";position:absolute;inset:-30% -30% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,113,227,.13),transparent);pointer-events:none}
+.sl small{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:auto}
+.sl h3{font-size:clamp(26px,3.2vw,38px);line-height:1.35;font-weight:700;letter-spacing:-.02em;margin:26px 0 14px}
+.sl p{font-size:clamp(17px,1.8vw,19px);line-height:1.7;color:var(--ink2)}
+.sln{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.sbtn{width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1;display:grid;place-items:center;transition:opacity .3s,transform .4s var(--spring)}
+.sbtn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);cursor:pointer;transition:width .5s var(--ease),background .3s}.dots i.on{width:26px;background:var(--ink)}
+.contact .eyebrow{margin-bottom:12px}
+.csub{font-size:clamp(18px,2vw,21px);color:var(--ink2);margin:16px 0 34px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:16px}
+.way{display:flex;align-items:center;gap:16px;text-align:start;background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -18px rgba(0,0,0,.25);transition:transform .5s var(--spring),box-shadow .4s}
+.way:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.3)}
+.wi{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}.wi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.wi.wa{background:#25d366}.wi.ml{background:var(--acc)}
+.wt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.wt b{font-size:18px;font-weight:600}.wt small{font-size:14.5px;color:var(--ink2);text-align:right;word-break:break-all}
+.wg{font-size:13px;font-weight:400;color:var(--ink3)}
+@media(max-width:700px){.ways{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">Abdullah Basheer</a>
-  <nav><a href="#work">الشغل</a><a href="#make">الخدمات</a><a href="#how">شلون أشتغل</a></nav>
+  <nav><a href="#work">الشغل</a><a href="#me">عني</a><a href="#make">شنو أسوي</a></nav>
   <a class="pill s" id="navWa" href="#contact">تواصل</a>
 </div></header>
 
@@ -158,9 +183,9 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 <div class="hero">
   <div class="wrap">
     <p class="eyebrow rv en">Abdullah Basheer · Motion Designer &amp; more</p>
-    <h1 class="rv">أخلي فكرتك تتحرك.</h1>
-    <p class="sub rv">أكثر من 6 سنين خبرة بالموشن گرافيك والمونتاج والهوية البصرية، ويا شركات وعلامات تجارية وين ما تكون.</p>
-    <div class="cta rv"><a class="pill b" href="#work">شوف الشغل</a><a class="pill l waLink" href="#contact">احچي وياي</a></div>
+    <h1 class="rv">الصورة تنشاف.<br>الحركة تنحس.</h1>
+    <p class="sub rv">أنا عبد الله. صار لي أكثر من ست سنين أصنع موشن ومونتاج وهويات بصرية، لعلامات تريد ناسها يحسّون بيها، مو بس يشوفوها.</p>
+    <div class="cta rv"><a class="pill b" href="#work">شوف الشغل</a><a class="pill l" href="#contact">تواصل معي</a></div>
   </div>
   <div class="reelwrap" id="reel"><canvas class="glow" id="glow" width="48" height="27" aria-hidden="true"></canvas><div class="reel"><video id="rv" src="media/reel.mp4" poster="media/reel.webp" autoplay muted loop playsinline preload="metadata"></video>
     <button class="rbtn" id="rbtn" aria-label="إيقاف"><svg viewBox="0 0 24 24" id="rIc"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div></div>
@@ -171,31 +196,46 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 
 
 <section id="work" class="wrap">
-  <div class="sh rv"><h2>الشغل.</h2><p>كل فيديو وراه قصة صغيرة. اضغط وشوفها.</p></div>
+  <div class="sh rv"><h2>الشغل.</h2><p>علامات حقيقية وتحديات حقيقية، وورا كل فيديو قصة قصيرة عن شلون صار.</p></div>
   <div class="grid" id="grid"></div>
 </section>
 
+<section id="me" class="me">
+  <div class="wrap"><div class="sh rv"><p class="eyebrow">عن عبد الله</p><h2>ورا الشاشة.</h2><p>قبل الموشن والمونتاج، أكو شخص يحب هالشغل.</p></div></div>
+  <div class="slides" id="slides" dir="rtl">
+    <article class="sl rv"><small>من وين</small><h3>عراقي، وشغلي يوصل لكل مكان.</h3><p>أشتغل اليوم ويا علامات من العراق ومن برّاه. تعلمت إن المكان ما يحدد حجم الفكرة، الفكرة هي اللي تحدد حجم المكان.</p></article>
+    <article class="sl rv"><small>شنو يحرّكني</small><h3>الصبر على التفاصيل.</h3><p>أعيد الثانية الوحدة مرات، لحد ما الحركة ترتاح. الناس ما تنتبه للتفاصيل، بس تحس بيها، وهذا الفرق اللي أشتغل عليه.</p></article>
+    <article class="sl rv"><small>ويا الناس</small><h3>أشتغل مثل ما أحب أحد يشتغل وياي.</h3><p>بوضوح، وبالموعد، وبدون وعود أكبر من الشغل. من أوافق على مشروع، يصير مشروعي أنا هم.</p></article>
+    <article class="sl rv"><small>لوين رايح</small><h3>بعدني أتعلم، وهذا أحلى شي.</h3><p>ست سنين ما خلّتني أحس إني وصلت. كل مشروع يعلمني شي جديد، وكل علامة تفتحلي باب ما جنت أعرفه.</p></article>
+  </div>
+  <div class="wrap sln"><button class="sbtn press" id="sPrev" aria-label="السابق">›</button><div class="dots" id="sDots"></div><button class="sbtn press" id="sNext" aria-label="التالي">‹</button></div>
+</section>
 <section id="make" class="wrap">
-  <div class="sh rv"><h2>الخدمات.</h2></div>
+  <div class="sh rv"><h2>شنو أسوي.</h2><p>ثلاث أشياء، أشتغل عليها بنفس الروح.</p></div>
   <div class="make">
-    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div><h3>موشن گرافيك</h3><p>إعلانات وفيديوهات تعريفية وإنفوگرافيك، بحركة نظيفة تخدم الفكرة.</p></div>
-    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 5v4M16 5v4"/></svg></div><h3>مونتاج فيديوهات</h3><p>ريلز وإعلانات ومحتوى سوشال، بإيقاع يخلي المشاهد يكمل للآخر.</p></div>
-    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>تصميم هوية بصرية</h3><p>لوگو وألوان وخطوط وقوالب، تخلي البراند واضح ومتناسق بكل مكان.</p></div>
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div><h3>موشن گرافيك</h3><p>من تكون الفكرة معقدة، الحركة تبسّطها. إعلانات وأفلام تعريفية، وأرقام تنفهم من أول نظرة.</p></div>
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 5v4M16 5v4"/></svg></div><h3>مونتاج فيديوهات</h3><p>الإيقاع هو اللي يخلي الناس يكملون. أرتب اللقطات حتى تصير لكل ثانية سبب.</p></div>
+    <div class="mk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>تصميم هوية بصرية</h3><p>لوگو وألوان وخطوط تحچي نفس اللغة، على الشاشة وعلى الورق وبكل مكان تنشاف بيه علامتك.</p></div>
   </div>
 </section>
 
 <section id="how" class="wrap">
-  <div class="sh rv"><h2>شلون أشتغل.</h2><p>ثلاث خطوات، من الفكرة للتسليم.</p></div>
+  <div class="sh rv"><h2>شلون نشتغل سوا.</h2><p>بسيطة وواضحة، من أول حچي لآخر ملف.</p></div>
   <div class="steps" id="steps">
-    <div class="st rv"><i>1</i><div><h3>نحچي</h3><p>تكلّي شنو تريد ومنو راح يشوفه، ونتفق على الستايل.</p></div></div>
-    <div class="st rv"><i>2</i><div><h3>أنفّذ</h3><p>أفهم المطلوب وأشتغل الفيديو كامل، وإذا عندك ملاحظات أعدّلها.</p></div></div>
+    <div class="st rv"><i>1</i><div><h3>نحچي</h3><p>تحچيلي عن علامتك، ومنو جمهورك، وشنو تريد يبقى ببالهم. أسمع أكثر مما أحچي.</p></div></div>
+    <div class="st rv"><i>2</i><div><h3>أنفّذ</h3><p>أفهم المطلوب وأشتغل الفيديو كامل، وإذا عندك ملاحظات أعدّلها لحد ما ترتاح.</p></div></div>
     <div class="st rv"><i>3</i><div><h3>أسلّم</h3><p>أسلّمك كل الملفات المطلوبة للنشر.</p></div></div>
   </div>
 </section>
 
 <div class="contact" id="contact">
-  <h2 class="rv">عندك فكرة؟<br><em>خل نسويها واقع.</em></h2>
-  <div class="cta rv"><a class="pill b waLink" href="#" target="_blank" rel="noopener">احچي وياي واتساب</a></div>
+  <p class="eyebrow rv">تواصل معي</p>
+  <h2 class="rv">عندك فكرة تستاهل تنحچى؟<br><em>خل نسويها واقع.</em></h2>
+  <p class="csub rv">احچيلي عنها بالطريقة اللي تريحك.</p>
+  <div class="ways rv">
+    <a class="way waLink" href="#" target="_blank" rel="noopener"><span class="wi wa"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .2 0 .5-.4.7-.6.4-1.5.6-2.6.2a8.6 8.6 0 0 1-4.6-4.6c-.4-1.1-.2-2 .2-2.6z"/></svg></span><span class="wt"><b>واتساب <span class="wg">· أسرع طريقة</span></b><small class="en" dir="ltr">+964 771 444 7806</small></span></a>
+    <a class="way" id="mailLink" href="#"><span class="wi ml"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="wt"><b>الإيميل <span class="wg">· للتفاصيل والملفات</span></b><small class="en" dir="ltr">abodybasheer.90@gmail.com</small></span></a>
+  </div>
   <div class="links rv" id="links"></div>
 </div>
 <div class="wrap"><footer><span>© <span class="num" id="yr"></span> عبد الله بشير</span><span class="en">Motion Designer &amp; more</span></footer></div>
@@ -212,41 +252,42 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12px;co
 <script>
 const ME={whatsapp:"9647714447806",email:"abodybasheer.90@gmail.com",instagram:"abdullah.motion.iq",linkedin:""};
 const P=[
- {t:"شركة مالية ومصرفية",h:"خمس سنين من الأرقام، على شاشة مول.",k:["إنفوگرافيك","شاشة عريضة","سلسلة 5 فيديوهات"],c:"v08",full:1,pano:1,
-  s:["الشركة عندها أرقام نمو لخمس سنين، والمطلوب تنعرض على شاشة عريضة بمول. الناس هناك ماشية، وكل واحد يباوع ثانيتين بالكثير.","فخليت كل رقم يطلع لحاله ويكبر ويا الخط، حتى العين تتبعه بدون ما تقرا. وكل فيديو بالسلسلة أخذ ستايل مختلف، بس كلهم بنفس الهوية."],
-  v:[["v08","على شاشة المول"],["v04","نمو الأداء"],["v02","حصة المصارف"],["v03","الشهادات"],["v01","رؤية وطنية"]]},
- {t:"معرض تعليمي دولي",h:"هوية كاملة، تتحرك من أول نقطة.",k:["هوية بصرية","موشن لوگو","إنفوگرافيك","فيلم تعريفي"],c:"v20",full:1,
-  s:["معرض دولي بهوية جديدة. اشتغلت على كل قطعة منها: اللوگو يتجمع من قطع صغيرة، والبنفسجي هو الخيط اللي يربط كل الفيديوهات.","فيديو الأرقام يحچي عن ملايين الطلاب بأرقام واضحة وبسيطة، والفيلم التعريفي يبدي من تاريخ العراق ويوصل للمستقبل."],
+ {t:"الشركة العراقية لضمان الودائع",h:"خمس سنين من الثقة، بثواني.",k:["إنفوگرافيك","سلسلة 5 فيديوهات"],c:"v08",full:1,pano:1,
+  s:["كان عند الشركة خمس سنين من أرقام النمو، وكل رقم بيها يحچي عن ثقة الناس بفلوسهم. التحدي جان إن هالأرقام تنفهم بنظرة وحدة.","فخليت كل رقم يطلع لحاله ويكبر ويا الخط، والعين تمشي وراه بدون ما تقرا. خمس فيديوهات، كل واحد إله شخصيته، وكلهم يحچون بنفس الصوت."],
+  v:[["v08","نمو خمس سنين"],["v04","نمو الأداء"],["v02","حصة المصارف"],["v03","الشهادات"],["v01","رؤية وطنية"]]},
+ {t:"معرض تعليمي دولي",h:"هوية تتحرك من أول نقطة.",k:["هوية بصرية","موشن لوگو","إنفوگرافيك","فيلم تعريفي"],c:"v20",full:1,
+  s:["معرض دولي يبدي من الصفر، بدون هوية. اشتغلت على كل قطعة بيها، من اللوگو لحد الفيلم التعريفي.","اللوگو يتجمع من قطع صغيرة، مثل ما المعرض يجمع ناس من كل مكان، والبنفسجي صار الخيط اللي يربط كل شي. والأرقام، حتى الكبيرة منها، تنگال ببساطة."],
   v:[["v20","الفيلم التعريفي"],["v19","الأرقام"],["v22","موشن اللوگو"],["v21","من الماضي للمستقبل"]]},
- {t:"علامة طاقة وأجهزة كهربائية",h:"لما كلشي يوكف، هذا ما يوكف.",k:["إعلان منتج","ريل ويا مقدّم"],c:"v17",
-  s:["جهاز UPS بالكاميرا مجرد صندوق. فبنيت القصة حواليه: الضوء ينطفي، وكلشي يوكف… إلا هو.","وبالريل اللي بيه المقدّم، الكلمة المهمة تطلع جنبه بنفس اللحظة اللي يكولها."],
+ {t:"علامة طاقة وأجهزة كهربائية",h:"لما ينطفي كلشي.",k:["إعلان منتج","ريل ويا مقدّم"],c:"v17",
+  s:["جهاز الـUPS بالكاميرا مجرد صندوق. بس قيمته الحقيقية تبين بلحظة وحدة: لما ينطفي الضوء وكلشي يوكف.","فبنيت الفيديو على هاللحظة. وبالريل اللي بيه المقدّم، كل معلومة مهمة تطلع جنبه بنفس اللحظة اللي يگولها، حتى تنسمع وتنشاف سوا."],
   v:[["v17","Modular UPS"],["v14","هايبرد IP66"],["v05","شلون تعرف المقلّد"]]},
- {t:"علامة رز",h:"فكرة وحدة، عشر ثواني.",k:["فكرة إبداعية","سوشال"],c:"v11",
-  s:["إعلان السوشال عنده ثانية وحدة حتى يوكّف السكرول. فما شرحت شي: الكيس لابس عباية بطل، والصحن ينعض من الطعم.","تضحك، تفهم، وتتذكر الاسم."],
+ {t:"الريان",h:"فكرة وحدة تكفي.",k:["فكرة إبداعية","سوشال"],c:"v11",
+  s:["إعلان السوشال عنده ثانية وحدة حتى يلفت الانتباه، فما جان أكو وقت للشرح.","خليت المنتج بطل القصة، وخليت الطعم يحچي بدال الكلام. فكرة بسيطة، تبسّم، وتبقى بالبال ويا الاسم."],
   v:[["v11","بطل كل لمّة"],["v10","طعم خيالي"]]},
- {t:"مجمع سكني",h:"كل رقم يطلع ويا الكلمة.",k:["ريل عقاري","نصوص متحركة"],c:"v15",
-  s:["المقدّمة تحچي عن المشروع، وشغلي إن كل معلومة تكولها تطلع على الشاشة بنفس اللحظة.","المونتاج سريع، بس ولا كلمة تضيع."],
+ {t:"مجمع السلام",h:"كل كلمة بوقتها.",k:["ريل عقاري","نصوص متحركة"],c:"v15",
+  s:["المقدّمة تحچي بسرعة، والمعلومات واجد. لو طلعت كلها مرة وحدة، ولا وحدة تنحفظ.","فاشتغلت على التوقيت: كل معلومة تطلع على الشاشة بنفس اللحظة اللي تنگال. المونتاج سريع، بس ولا كلمة تضيع."],
   v:[["v15","مطلعلك بالصدفة"]]},
- {t:"علامة شاي",h:"أربع نكهات بعشر ثواني.",k:["موشن منتج"],c:"v12",
-  s:["أربع نكهات، وكل وحدة إلها لون وخلفية. الانتقال بيناتهن على نفس الحركة، فالعين ما تضيع والفيديو يبقى خفيف."],
+ {t:"شاي الفاخر",h:"أربع نكهات، بإيقاع واحد.",k:["موشن منتج"],c:"v12",
+  s:["أربع نكهات بعشر ثواني. كل نكهة أخذت لونها، والانتقال بيناتهن يمشي على نفس الحركة.","النتيجة فيديو خفيف، العين ما تضيع بيه، وكل نكهة تاخذ لحظتها كاملة."],
   v:[["v12","التشكيلة"]]},
- {t:"وكالة تسويق",h:"لقطات عادية، ستايل مو عادي.",k:["مونتاج فني"],c:"v18",full:1,
-  s:["اللقطات جانت عادية، والمطلوب شي يوكّف السكرول. استخدمت هافتون وألوان قوية، وقطّعت على الإيقاع، حتى كل لقطة تحسها ضربة."],
+ {t:"وكالة تسويق",h:"لقطات بسيطة، بروح جديدة.",k:["مونتاج فني"],c:"v18",full:1,
+  s:["اللقطات جانت عادية، والمطلوب ستايل ينتبهله الواحد من أول ثانية.","ما غيرت اللقطات، غيرت شلون تنشاف: هافتون، وألوان جريئة، وقطع على الإيقاع. أحياناً المونتاج هو اللي يصنع الشخصية كلها."],
   v:[["v18","Editorial edit"]]}
 ];
-const STORY="كل فيديو يبدي بسؤال واحد: شنو الشي الوحيد اللي لازم يتذكره اللي يتفرج؟ بعدها كل حركة، وكل لون، وكل ثانية، تخدم هالشي بس.";
-const HL=["بسؤال","واحد:","بس."];
+const STORY="ما أبدي من البرامج. أبدي من سؤال واحد: شنو اللي لازم يبقى ببال اللي يتفرج بعد ما يخلص الفيديو؟ ومن ألگى الجواب، كل حركة وكل لون وكل ثانية تشتغل حتى توصله.";
+const HL=["سؤال","واحد:","يبقى","توصله."];
 const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* contact */
-const wa="https://wa.me/"+ME.whatsapp+"?text="+encodeURIComponent("هلا عبد الله، شفت شغلك وأريد أسأل عن فيديو");
+const wa="https://wa.me/"+ME.whatsapp+"?text="+encodeURIComponent("هلا عبد الله، شفت موقعك وحاب نحچي عن مشروع");
 document.querySelectorAll(".waLink").forEach(a=>{a.href=wa;a.target="_blank";a.rel="noopener"});$("#navWa").href=wa;$("#navWa").target="_blank";
-$("#links").innerHTML=[`<a href="mailto:${ME.email}" class="en">${ME.email}</a>`,`<a href="https://instagram.com/${ME.instagram}" target="_blank" rel="noopener" class="en">@${ME.instagram}</a>`,ME.linkedin?`<a href="${ME.linkedin}" target="_blank" rel="noopener" class="en">LinkedIn</a>`:""].join("");
+$("#mailLink").href="mailto:"+ME.email+"?subject="+encodeURIComponent("مشروع جديد");
+$("#links").innerHTML=[`<a href="https://instagram.com/${ME.instagram}" target="_blank" rel="noopener" class="en">@${ME.instagram}</a>`,ME.linkedin?`<a href="${ME.linkedin}" target="_blank" rel="noopener" class="en">LinkedIn</a>`:""].join("");
 $("#yr").textContent=new Date().getFullYear();
 
 /* grid */
 $("#grid").innerHTML=P.map((p,i)=>`<button class="card rv${p.full?" full":""}${p.pano?" pano":""}" data-i="${i}">
-  <div class="tx"><small>${p.t}</small><h3>${p.h}</h3></div><span class="more">القصة</span>
+  <div class="tx"><small>${p.t}</small><h3>${p.h}</h3></div>
   <div class="m"><img src="media/${p.c}.webp" alt="${p.t}" loading="lazy"><video muted loop playsinline preload="none" data-src="media/p/${p.c}.mp4"></video>${p.v.length>1?`<span class="cnt">${p.v.length} فيديوهات</span>`:""}</div></button>`).join("");
 
 /* story words */
@@ -297,6 +338,15 @@ function closeLb(){const v=$("#lbV");v.pause();v.removeAttribute("src");v.load()
 $("#lbX").onclick=()=>history.state&&history.state.lb?history.back():closeLb();
 addEventListener("popstate",()=>{if($("#lb").classList.contains("open"))closeLb()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#lb").classList.contains("open"))$("#lbX").click()});
+
+/* person slides */
+(()=>{const sc=$("#slides"),cards=[...sc.querySelectorAll(".sl")],dots=$("#sDots");
+  dots.innerHTML=cards.map((_,i)=>`<i data-i="${i}"></i>`).join("");const ds=[...dots.children];
+  const cur=()=>{const max=sc.scrollWidth-sc.clientWidth,x=Math.abs(sc.scrollLeft);if(x>=max-4)return cards.length-1;const st=cards[1]?Math.abs(cards[1].offsetLeft-cards[0].offsetLeft):1;return Math.max(0,Math.min(cards.length-1,Math.round(x/st)))};
+  const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest",inline:"center"})};
+  const mark=()=>{const c=cur();ds.forEach((d,i)=>d.classList.toggle("on",i===c));$("#sPrev").disabled=c===0;$("#sNext").disabled=c===cards.length-1};
+  let t;sc.addEventListener("scroll",()=>{cancelAnimationFrame(t);t=requestAnimationFrame(mark)},{passive:true});
+  $("#sNext").onclick=()=>go(cur()+1);$("#sPrev").onclick=()=>go(cur()-1);dots.onclick=e=>{const i=e.target.dataset.i;if(i!=null)go(+i)};mark()})();
 </script>
 </body>
 </html>
