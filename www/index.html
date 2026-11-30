@@ -685,7 +685,7 @@ function setView(){
   <div class="card grp">${s.assets.map((x,i)=>`<label class="sr"><span class="sym sm" style="background:${symCol(x.s,i)}">${esc(x.s?String(x.s).slice(0,4):String(x.n).slice(0,1))}</span><span class="sl">${esc(x.n)}<small class="num">${esc(x.s)}</small></span>${val(`data-asset="${i}"`,+x.p,"%","92px")}<button class="trash press" data-act="assetDel" data-i="${i}" aria-label="حذف">${ic("trash")}</button></label>`).join("")}${s.assets.length?"":`<div class="empty" style="padding:16px">ماكو استثمارات. ضيفها من صفحة الاستثمار.</div>`}</div>
   </details>
   <div class="foot">التحذيرات تطلع داخل التطبيق من تسجّل مصروف.</div>
-  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 16</div>`;
+  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 17</div>`;
 }
 const SI={money:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/>',rate:'<path d="M7 7.5h11l-3-3M17 16.5H6l3 3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',chart:'<path d="M3.5 17.5 9 12l4 4 7.5-7.5M15 8.5h5.5V14"/>',
@@ -972,12 +972,26 @@ const capOf=()=>BNBASE?BNBASE.v+Object.values(S.months).filter(m=>m&&m.inv&&+m.i
 const dShort=t=>{const d=new Date(t);return d.getDate()+" "+MONTHS[d.getMonth()]};
 const sgn=n=>(n>=0?"+":"−")+"$"+Math.abs(n).toFixed(2);
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"هسه":m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.round(m/60)+" ساعة":"قبل "+Math.round(m/1440)+" يوم"};
-/* one private notification each morning with the latest known total (content hidden on the lock screen) */
-async function bnPortNotif(){const ln=LN();if(!ln||!BNS)return;try{
+/* one private notification each morning. The background runner prices it live at send time;
+   if background work isn't running on this phone, fall back to a fixed 10:00 notification. */
+let bgSt=null;
+async function bgStatus(){const br=BR();if(!br)return null;try{const r=await br.dispatchEvent({label:"com.mahfazti.prices",event:"status",details:{}});bgSt=r||null}catch(e){bgSt=null}return bgSt}
+async function bnPortNotif(){const ln=LN();if(!ln||!BNS)return;
   try{await ln.createChannel({id:"mahfazti-inv",name:"قيمة المحفظة",description:"ملخص استثماراتك",importance:4,visibility:0})}catch(e){}
-  const cap=capOf(),pl=BNS.total-cap,now=new Date(),at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=10?1:0),10,0);
+  const cap=capOf(),live=BNS.list.filter(x=>x.sym&&!x.st&&x.v!=null);
+  const port={items:live.map(x=>({sym:x.sym,q:x.q,v:x.v})),fixed:BNS.total-live.reduce((s,x)=>s+x.v,0),cap,t:BNS.t};
+  const br=BR();let sent=false;
+  if(br){try{await br.dispatchEvent({label:"com.mahfazti.prices",event:"setPort",details:{port}});sent=true}catch(e){}}
+  const st=sent?await bgStatus():null,healthy=!!(st&&st.lastRun&&Date.now()-st.lastRun<3*3600e3);
   await ln.cancel({notifications:[{id:400}]}).catch(()=>{});
+  if(healthy)return;
+  try{const pl=BNS.total-cap,now=new Date(),at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=10?1:0),10,0);
   await ln.schedule({notifications:[{id:400,title:"محفظتك: $"+BNS.total.toFixed(2),body:(cap>0?(pl>=0?"ربحك ":"خسارتك ")+sgn(pl)+" ("+(pl/cap*100).toFixed(1)+"%)":"")+" · آخر تحديث "+new Date(BNS.t).toLocaleTimeString("ar-IQ",{hour:"numeric",minute:"2-digit"})+". افتح التطبيق للتحديث",channelId:"mahfazti-inv",schedule:{at,allowWhileIdle:true}}]})}catch(e){}}
+
+/* live while the app is open: full refresh every 30 s, and right away when you come back to it */
+const typing=()=>{const e=document.activeElement;return !!(e&&(/INPUT|TEXTAREA|SELECT/.test(e.tagName)||e.isContentEditable))};
+setInterval(()=>{if(document.visibilityState==="visible"&&BN_OK&&bnLinked()&&!locked&&!typing())bnSync(true)},30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&BN_OK&&bnLinked()&&!locked)setTimeout(()=>bnSync(true),300)});
 
 /* ---- views ---- */
 function bnCard(){
@@ -1053,7 +1067,7 @@ function alSection(){if(!BN_OK||!bnLinked())return "";
   <div class="sr"><span class="sic" style="--c:${AL.on?"#ff9500":"#8e8e93"}">${svg(SI.bell)}</span><span class="sl">نبهني إذا تحرك سعر<small>${AL.on?"يفحص الأسعار كل نص ساعة تقريباً، حتى والتطبيق مسدود":"مطفي"}</small></span><button class="pill ${AL.on?"":"g "}press" data-act="alToggle" style="width:auto;margin:0;padding:0 14px">${AL.on?"طفّي":"شغّل"}</button></div>
   ${AL.on?`<label class="sr"><span class="sic" style="--c:#34c759">${svg(SI.chart)}</span><span class="sl">إذا صعد أكثر من</span><span class="sv" style="width:92px"><input data-al="up" inputmode="numeric" value="${+AL.up}"><em>%</em></span></label>
   <label class="sr"><span class="sic" style="--c:#ff3b30">${svg(SI.chart)}</span><span class="sl">إذا نزل أكثر من</span><span class="sv" style="width:92px"><input data-al="dn" inputmode="numeric" value="${+AL.dn}"><em>%</em></span></label>`:""}
-  </div>${AL.on?`<div class="foot">يقارن بالسعر وقت ما شغّلت التنبيه. بعد كل تنبيه يبدي يقارن من السعر الجديد. التنبيه بس يخبرك، والقرار إلك.${alState&&alState!=="ok"?" · "+esc(alState):""}</div>`:""}`}
+  </div>${bgSt?`<div class="foot">شغل الخلفية: ${bgSt.lastRun?"آخر فحص "+ago(bgSt.lastRun):"بعده ما اشتغل على هالموبايل"}${bgSt.lastSent?" · آخر إشعار للمحفظة "+ago(bgSt.lastSent):""}</div>`:""}${AL.on?`<div class="foot">يقارن بالسعر وقت ما شغّلت التنبيه. بعد كل تنبيه يبدي يقارن من السعر الجديد. التنبيه بس يخبرك، والقرار إلك.${alState&&alState!=="ok"?" · "+esc(alState):""}</div>`:""}`}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act=alToggle]");if(!t)return;
   AL.on=!AL.on;LS.set("mzAlert",AL);hap(AL.on?"ok":undefined);
   const ln=LN();if(AL.on&&ln)ln.requestPermissions().catch(()=>{});
