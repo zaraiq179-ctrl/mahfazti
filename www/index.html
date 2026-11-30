@@ -388,6 +388,7 @@ function migrate(){let ch=false;if(S.set.assetsV!==2){S.set.assets=clone(DEF.ass
   if(S.set.loanV===1&&S.set.loan){if(S.set.loan.travel===undefined)S.set.loan.travel=0;S.set.loanV=2;ch=true}
   return ch}
 if(migrate()){try{localStorage.setItem("mz1",JSON.stringify(S))}catch(e){}}
+const OBLC=new Set(["fuel"]),isObl=e=>OBLC.has(e.c),FUELRX=/بانزين|بنزين|وقود|مواصلات/;
 function M(k){const m=S.months[k]||(S.months[k]={});m.exp=m.exp||[];m.paid=m.paid||{};m.bought=m.bought||{};if(m.inv===undefined)m.inv=null;return m}
 let store={mode:"local"};const dirty=new Set();let timer=null,flushing=false;
 function save(key){try{localStorage.setItem("mz1",JSON.stringify(S))}catch(e){}
@@ -514,9 +515,9 @@ function calc(k){
   const sav=s.sav||DEF.sav,SV=li&&li.active?0:Math.min(Pfull,+sav.monthly||0),P=Pfull-SV;
   const savedTot=Object.values(S.months).reduce((a,x)=>a+(x&&+x.saved||0),0);
   const travelIn=Object.values(S.months).reduce((a,x)=>a+(x&&+x.travelIn||0),0),travelOut=Object.values(S.months).reduce((a,x)=>a+(x&&x.exp?x.exp.filter(e=>e.c==="trip").reduce((b,e)=>b+e.a,0):0),0);
-  const td=d.toDateString();let spent=0,tod=0;m.exp.forEach(e=>{if(e.c==="trip")return;spent+=e.a;if(k===cur&&new Date(e.t).toDateString()===td)tod+=e.a});
+  const td=d.toDateString();let spent=0,tod=0,trans=0;m.exp.forEach(e=>{if(e.c==="trip")return;if(isObl(e)){trans+=e.a;return}spent+=e.a;if(k===cur&&new Date(e.t).toDateString()===td)tod+=e.a});
   const allow=Math.max(0,(P-(spent-tod))/(dim-day+1));const oblSum=s.obl.reduce((a,o)=>a+(+o.a||0),0);
-  return{k,cur,m,s,dim,day,P,Pfull,SV,sav,savedTot,travelIn,travel:travelIn-travelOut,O,I,li,spent,tod,allow,left:P-spent,oblSum,expected:P*day/dim};
+  return{k,cur,m,s,dim,day,P,Pfull,SV,sav,savedTot,travelIn,travel:travelIn-travelOut,O,I,li,spent,tod,allow,left:P-spent,oblSum,trans,expected:P*day/dim};
 }
 function alerts(c){const a=[];
   if(c.spent>c.Pfull)a.push(["red","!","تجاوزت حصتك الشخصية كلها، وراح الادخار، بـ "+f(c.spent-c.Pfull)+" دينار"]);
@@ -532,7 +533,7 @@ let tab="home",expMonth=mk(new Date()),newCat="food",dayBack=0,amt="";
 const TABS=["home","exp","inv","set"];
 const tm=t=>{const d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
 const N=(key,val,fmt="f")=>`<span class="num" data-n="${key}" data-v="${val}" data-fmt="${fmt}">${fmt==="u"?usd(val):f(val)}</span>`;
-function expRow(e,mkey){const c=catOf(e.c);return `<div class="sw" data-m="${mkey}" data-id="${esc(e.id)}"><div class="del">حذف</div><div class="row"><span class="ci" style="--c:${c.c}">${svg(IC[c.k])}</span><div class="grow"><div>${esc(e.n||c.n)}</div><div class="s">${e.n?esc(c.n)+" · ":""}<span class="num">${tm(e.t)}</span></div></div><b class="amtR num">${f(e.a)}</b></div></div>`}
+function expRow(e,mkey){const c=catOf(e.c);return `<div class="sw" data-m="${mkey}" data-id="${esc(e.id)}"><div class="del">حذف</div><div class="row"><span class="ci" style="--c:${c.c}">${svg(IC[c.k])}</span><div class="grow"><div>${esc(e.n||c.n)}</div><div class="s">${e.n?esc(c.n)+" · ":""}${isObl(e)?"من الالتزامات · ":""}<span class="num">${tm(e.t)}</span></div></div><b class="amtR num">${f(e.a)}</b></div></div>`}
 const ck=(on,act,id)=>`<button class="ck press${on?" on":""}" data-act="${act}" data-id="${esc(id)}" aria-pressed="${!!on}"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></button>`;
 
 function home(){
@@ -562,9 +563,10 @@ function topAlert(c){
   if(c.I>0&&c.day>=(+c.s.payday||1)&&!c.m.inv)return["blue","$","لا تنسى استثمار هالشهر","inv"];
   return null}
 function expView(){
-  const isCur=expMonth===mk(new Date()),c=calc(expMonth),list=c.m.exp.filter(e=>e.c!=="trip").sort((a,b)=>b.t-a.t),trips=c.m.exp.filter(e=>e.c==="trip");
+  const isCur=expMonth===mk(new Date()),c=calc(expMonth),list=c.m.exp.filter(e=>e.c!=="trip"&&!isObl(e)).sort((a,b)=>b.t-a.t),trips=c.m.exp.filter(e=>e.c==="trip"),fuels=c.m.exp.filter(isObl);
+  const fb=c.s.obl.find(o=>FUELRX.test(o.n||"")&&+o.a),fbA=fb?+fb.a:0;
   const by={};list.forEach(e=>by[e.c]=(by[e.c]||0)+e.a);const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=cats.length?cats[0][1]:1;
-  const days={};[...list,...trips].sort((a,b)=>b.t-a.t).forEach(e=>{const d=new Date(e.t).getDate();(days[d]=days[d]||[]).push(e)});
+  const days={};[...list,...trips,...fuels].sort((a,b)=>b.t-a.t).forEach(e=>{const d=new Date(e.t).getDate();(days[d]=days[d]||[]).push(e)});
   const used=c.P?c.spent/c.P:0,col=c.spent>c.P?"var(--red)":used>=.8?"var(--orange)":"var(--blue)";
   const paidAll=c.s.obl.filter(o=>+o.a).every(o=>c.m.paid[o.id])&&(!c.li||!c.li.active||c.m.paid.loan);
   const em=c.li?MONTHS[+c.li.L.end.split("-")[1]-1]:"";
@@ -574,10 +576,11 @@ function expView(){
     <div class="bar" style="--c:${col}"><i data-w="${Math.min(100,used*100)}"></i></div><div class="kv" style="font-size:14px"><span>من مصروفك <span class="num">${f(c.P)}</span></span><span class="num">${pc(used)}</span></div></div>
   ${isCur?`
   ${loanCard(c)}
-  <div class="sec"><span>الالتزامات ${paidAll?"· ✓ كلها مدفوعة":""}</span><span class="num">${f(c.oblSum+(c.li&&c.li.active?+c.li.L.a:0))}</span></div>
+  <div class="sec"><span>الالتزامات ${paidAll?"· ✓ كلها مدفوعة":""}</span><span class="num">${f(c.oblSum+(c.li&&c.li.active?+c.li.L.a:0)+(fb?Math.max(0,c.trans-fbA):c.trans))}</span></div>
   <div class="card list" style="padding:4px 0">
     ${c.li&&c.li.active?`<div class="row">${ck(c.m.paid.loan,"paid","loan")}<div class="grow"><div>${esc(c.li.L.n)}</div><div class="s">باقي ${c.li.left} أقساط</div></div><b class="num amtR">${f(c.li.L.a)}</b></div>`:""}
     ${c.s.obl.map(o=>`<div class="row">${ck(c.m.paid[o.id],"paid",o.id)}<span class="grow">${esc(o.n)}</span><b class="num amtR">${+o.a?f(o.a):"—"}</b></div>`).join("")}
+    ${c.trans||fb?`<div class="row"><span class="ci" style="--c:#0a84ff">${svg(IC.fuel)}</span><div class="grow"><div>مواصلات هالشهر</div><div class="s">${fb?(c.trans>fbA?"زادت على "+esc(fb.n)+" بـ "+f(c.trans-fbA):"من "+esc(fb.n)+" "+f(fbA)+" · باقي "+f(fbA-c.trans)):"بانزين وكروة، تنحسب من الالتزامات"}</div></div><b class="num amtR"${fb&&c.trans>fbA?' style="color:var(--red)"':""}>${f(c.trans)}</b></div>`:""}
   </div>
   <div class="sec"><span>الادخار</span></div>
   <div class="card list" style="padding:4px 0">
@@ -685,7 +688,7 @@ function setView(){
   <div class="card grp">${s.assets.map((x,i)=>`<label class="sr"><span class="sym sm" style="background:${symCol(x.s,i)}">${esc(x.s?String(x.s).slice(0,4):String(x.n).slice(0,1))}</span><span class="sl">${esc(x.n)}<small class="num">${esc(x.s)}</small></span>${val(`data-asset="${i}"`,+x.p,"%","92px")}<button class="trash press" data-act="assetDel" data-i="${i}" aria-label="حذف">${ic("trash")}</button></label>`).join("")}${s.assets.length?"":`<div class="empty" style="padding:16px">ماكو استثمارات. ضيفها من صفحة الاستثمار.</div>`}</div>
   </details>
   <div class="foot">التحذيرات تطلع داخل التطبيق من تسجّل مصروف.</div>
-  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 17</div>`;
+  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 18</div>`;
 }
 const SI={money:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/>',rate:'<path d="M7 7.5h11l-3-3M17 16.5H6l3 3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',chart:'<path d="M3.5 17.5 9 12l4 4 7.5-7.5M15 8.5h5.5V14"/>',
@@ -804,6 +807,7 @@ function saveExp(cat){if(cat)newCat=cat;const a=+amt||0;if(!a){const el=$("#amtv
   M(k).exp.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a,c:newCat,n:$("#aNote").value.trim().slice(0,60),t:d.getTime()});
   save(k);closeSheet();if(tab!=="home"&&tab!=="exp")tab="home";render(false);
   const c=calc();
+  if(OBLC.has(newCat)){toast("انسجل "+f(a)+" بالالتزامات (مواصلات)");hap("ok");return}
   if(c.spent>c.P&&before.spent<=before.P){toast("دخلت على فلوس الادخار","r");hap("warn");notify("محفظتي","صرفك دخل على فلوس الادخار")}
   else if(c.spent>=.8*c.P&&before.spent<.8*before.P){toast("وصلت 80% من مصروف الشهر","o");hap("warn");notify("محفظتي","صرفت 80% من مصروف الشهر")}
   else if(c.tod>c.allow&&before.tod<=before.allow){toast("تجاوزت حدّك اليوم","o");hap("warn");notify("محفظتي","تجاوزت حد صرفك اليوم")}
