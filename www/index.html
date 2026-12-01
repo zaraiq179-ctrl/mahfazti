@@ -242,7 +242,7 @@ input.box:focus{box-shadow:0 0 0 2px var(--blue)}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .warn{min-height:22px;text-align:center;font-size:14px;color:var(--ink2);margin:2px 0 10px;transition:color .2s}
 .warn.o{color:var(--orange)}.warn.r{color:var(--red)}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cats .cat:last-child:nth-child(3n+1){grid-column:1/-1;justify-content:center}
 .hintc{text-align:center;font-size:13px;color:var(--ink2);margin:2px 0 8px}
 .cat{display:flex;align-items:center;gap:8px;height:56px;border-radius:16px;padding:0 10px;background:color-mix(in srgb,var(--c) 13%,transparent);font-size:15px;font-weight:600;color:var(--ink)}
 .cat i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-content:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);transition:background .25s,color .25s,transform .45s var(--spring)}
@@ -334,13 +334,14 @@ const IC={
  food:'<path d="M7 3v7M5 3v4.5a2 2 0 0 0 4 0V3M7 10v11M16.5 3C14.5 3 13.5 6 13.5 9.5c0 2 1 3 3 3V21"/>',
  fuel:'<path d="M5 21V5.5A2.5 2.5 0 0 1 7.5 3h4A2.5 2.5 0 0 1 14 5.5V21M3.5 21h12M5 10h9M14 8.5h1.5a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
  out:'<path d="M4.5 9h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM15.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.5M8 3v3M12 3v3"/>',
+ home:'<path d="M4 11.5 12 4.5l8 7M6.5 9.5V20h11V9.5M10 20v-5.5h4V20"/>',
  shop:'<path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
  bills:'<path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12z"/>',
  health:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
  gift:'<path d="M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13M12 7.5C10 3.5 6 4.5 7.5 7.5M12 7.5c2-4 6-3 4.5 0"/>',
  trip:'<path d="M10.5 13.5 3 11l1.5-1.5 7 1 4.5-5c1-1 2.8-1.5 3.3-1s0 2.3-1 3.3l-5 4.5 1 7L17.8 21l-2.5-7.5-3.5 3.5V20l-1.5 1.5-1.5-3-3-1.5L7.3 15.5h3z"/>',
  other:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.2"/>'};
-const CATS=[{k:"food",n:"أكل",c:"#ff9500",pick:1},{k:"fuel",n:"مواصلات",c:"#0a84ff",pick:1},{k:"out",n:"طلعات",c:"#af52de",pick:1},{k:"shop",n:"تسوق",c:"#ff2d55",pick:1},{k:"bills",n:"فواتير",c:"#30b0c7"},{k:"health",n:"صحة",c:"#ff3b30"},{k:"gift",n:"هدايا",c:"#5856d6"},{k:"trip",n:"سفر",c:"#00a3a3",pick:1},{k:"other",n:"أخرى",c:"#8e8e93",pick:1}];
+const CATS=[{k:"food",n:"أكل",c:"#ff9500",pick:1},{k:"fuel",n:"بانزين",c:"#0a84ff",pick:1},{k:"home",n:"البيت",c:"#a2845e",pick:1},{k:"out",n:"طلعات",c:"#af52de",pick:1},{k:"shop",n:"تسوق",c:"#ff2d55",pick:1},{k:"bills",n:"فواتير",c:"#30b0c7"},{k:"health",n:"صحة",c:"#ff3b30"},{k:"gift",n:"هدايا",c:"#5856d6"},{k:"trip",n:"سفر",c:"#00a3a3",pick:1},{k:"other",n:"أخرى",c:"#8e8e93",pick:1}];
 const SYMC=["#f5b300","#00a4ef","#34a853","#ff9900","#e60012","#0668e1","#cc0000","#8e8e93"];
 const SCOL={SPUS:"#0a7f5a",PAXG:"#d4a017",TSM:"#e60012",TSMC:"#e60012",MSFTB:"#00a4ef",GOOGLB:"#34a853",AMZNB:"#ff9900",METAB:"#0668e1",TSLAB:"#cc0000"};
 const symCol=(sym,i)=>SCOL[sym]||SYMC[i%SYMC.length];
@@ -390,7 +391,7 @@ function migrate(){let ch=false;if(S.set.assetsV!==2){S.set.assets=clone(DEF.ass
   if(S.set.loanV===2&&S.set.loan){Object.assign(S.set.loan,{payout:4000000,travel:2500000,emerg:750000,spread:1});S.set.loanV=3;ch=true}
   return ch}
 if(migrate()){try{localStorage.setItem("mz1",JSON.stringify(S))}catch(e){}}
-const OBLC=new Set(["fuel"]),isObl=e=>OBLC.has(e.c),FUELRX=/بانزين|بنزين|وقود|مواصلات/;
+const OBLC=new Set(["fuel","home"]),isObl=e=>OBLC.has(e.c),FUELRX=/بانزين|بنزين|وقود|مواصلات/,HOMERX=/بيت|منزل|اهل|أهل/;
 function M(k){const m=S.months[k]||(S.months[k]={});m.exp=m.exp||[];m.paid=m.paid||{};m.bought=m.bought||{};if(m.inv===undefined)m.inv=null;return m}
 let store={mode:"local"};const dirty=new Set();let timer=null,flushing=false;
 function save(key){try{localStorage.setItem("mz1",JSON.stringify(S))}catch(e){}
@@ -517,9 +518,9 @@ function calc(k){
   const sav=s.sav||DEF.sav,SV=li&&li.active?0:Math.min(Pfull,+sav.monthly||0),P=Pfull-SV;
   const savedTot=Object.values(S.months).reduce((a,x)=>a+(x&&+x.saved||0),0);
   const travelIn=Object.values(S.months).reduce((a,x)=>a+(x&&+x.travelIn||0),0),travelOut=Object.values(S.months).reduce((a,x)=>a+(x&&x.exp?x.exp.filter(e=>e.c==="trip").reduce((b,e)=>b+e.a,0):0),0);
-  const td=d.toDateString();let spent=0,tod=0,trans=0;m.exp.forEach(e=>{if(e.c==="trip")return;if(isObl(e)){trans+=e.a;return}spent+=e.a;if(k===cur&&new Date(e.t).toDateString()===td)tod+=e.a});
+  const td=d.toDateString();let spent=0,tod=0,trans=0,homeS=0;m.exp.forEach(e=>{if(e.c==="trip")return;if(isObl(e)){if(e.c==="home")homeS+=e.a;else trans+=e.a;return}spent+=e.a;if(k===cur&&new Date(e.t).toDateString()===td)tod+=e.a});
   const allow=Math.max(0,(P-(spent-tod))/(dim-day+1));const oblSum=s.obl.reduce((a,o)=>a+(+o.a||0),0);
-  return{k,cur,m,s,dim,day,P,Pfull,SV,sav,savedTot,travelIn,travel:travelIn-travelOut,O,I,li,spent,tod,allow,left:P-spent,oblSum,trans,expected:P*day/dim};
+  return{k,cur,m,s,dim,day,P,Pfull,SV,sav,savedTot,travelIn,travel:travelIn-travelOut,O,I,li,spent,tod,allow,left:P-spent,oblSum,trans,homeS,expected:P*day/dim};
 }
 function alerts(c){const a=[];
   if(c.spent>c.Pfull)a.push(["red","!","تجاوزت حصتك الشخصية كلها، وراح الادخار، بـ "+f(c.spent-c.Pfull)+" دينار"]);
@@ -566,7 +567,7 @@ function topAlert(c){
   return null}
 function expView(){
   const isCur=expMonth===mk(new Date()),c=calc(expMonth),list=c.m.exp.filter(e=>e.c!=="trip"&&!isObl(e)).sort((a,b)=>b.t-a.t),trips=c.m.exp.filter(e=>e.c==="trip"),fuels=c.m.exp.filter(isObl);
-  const fb=c.s.obl.find(o=>FUELRX.test(o.n||"")&&+o.a),fbA=fb?+fb.a:0;
+  const fb=c.s.obl.find(o=>FUELRX.test(o.n||"")&&+o.a),fbA=fb?+fb.a:0,hb=c.s.obl.find(o=>HOMERX.test(o.n||"")&&+o.a),hbA=hb?+hb.a:0;
   const by={};list.forEach(e=>by[e.c]=(by[e.c]||0)+e.a);const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=cats.length?cats[0][1]:1;
   const days={};[...list,...trips,...fuels].sort((a,b)=>b.t-a.t).forEach(e=>{const d=new Date(e.t).getDate();(days[d]=days[d]||[]).push(e)});
   const used=c.P?c.spent/c.P:0,col=c.spent>c.P?"var(--red)":used>=.8?"var(--orange)":"var(--blue)";
@@ -578,11 +579,12 @@ function expView(){
     <div class="bar" style="--c:${col}"><i data-w="${Math.min(100,used*100)}"></i></div><div class="kv" style="font-size:14px"><span>من مصروفك <span class="num">${f(c.P)}</span></span><span class="num">${pc(used)}</span></div></div>
   ${isCur?`
   ${loanCard(c)}
-  <div class="sec"><span>الالتزامات ${paidAll?"· ✓ كلها مدفوعة":""}</span><span class="num">${f(c.oblSum+(c.li&&c.li.active?+c.li.L.a:0)+(fb?Math.max(0,c.trans-fbA):c.trans))}</span></div>
+  <div class="sec"><span>الالتزامات ${paidAll?"· ✓ كلها مدفوعة":""}</span><span class="num">${f(c.oblSum+(c.li&&c.li.active?+c.li.L.a:0)+(fb?Math.max(0,c.trans-fbA):c.trans)+(hb?Math.max(0,c.homeS-hbA):c.homeS))}</span></div>
   <div class="card list" style="padding:4px 0">
     ${c.li&&c.li.active?`<div class="row">${ck(c.m.paid.loan,"paid","loan")}<div class="grow"><div>${esc(c.li.L.n)}</div><div class="s">باقي ${c.li.left} أقساط</div></div><b class="num amtR">${f(c.li.L.a)}</b></div>`:""}
     ${c.s.obl.map(o=>`<div class="row">${ck(c.m.paid[o.id],"paid",o.id)}<span class="grow">${esc(o.n)}</span><b class="num amtR">${+o.a?f(o.a):"—"}</b></div>`).join("")}
-    ${c.trans||fb?`<div class="row"><span class="ci" style="--c:#0a84ff">${svg(IC.fuel)}</span><div class="grow"><div>مواصلات هالشهر</div><div class="s">${fb?(c.trans>fbA?"زادت على "+esc(fb.n)+" بـ "+f(c.trans-fbA):"من "+esc(fb.n)+" "+f(fbA)+" · باقي "+f(fbA-c.trans)):"بانزين وكروة، تنحسب من الالتزامات"}</div></div><b class="num amtR"${fb&&c.trans>fbA?' style="color:var(--red)"':""}>${f(c.trans)}</b></div>`:""}
+    ${c.trans||fb?`<div class="row"><span class="ci" style="--c:#0a84ff">${svg(IC.fuel)}</span><div class="grow"><div>بانزين هالشهر</div><div class="s">${fb?(c.trans>fbA?"زادت على "+esc(fb.n)+" بـ "+f(c.trans-fbA):"من "+esc(fb.n)+" "+f(fbA)+" · باقي "+f(fbA-c.trans)):"ينحسب من الالتزامات"}</div></div><b class="num amtR"${fb&&c.trans>fbA?' style="color:var(--red)"':""}>${f(c.trans)}</b></div>`:""}
+    ${c.homeS?`<div class="row"><span class="ci" style="--c:#a2845e">${svg(IC.home)}</span><div class="grow"><div>مصاريف البيت هالشهر</div><div class="s">${hb?(c.homeS>hbA?"زادت على "+esc(hb.n)+" بـ "+f(c.homeS-hbA):"من "+esc(hb.n)+" "+f(hbA)+" · باقي "+f(hbA-c.homeS)):"تسوق البيت، ينحسب من الالتزامات"}</div></div><b class="num amtR"${hb&&c.homeS>hbA?' style="color:var(--red)"':""}>${f(c.homeS)}</b></div>`:""}
   </div>
   <div class="sec"><span>الادخار</span></div>
   <div class="card list" style="padding:4px 0">
@@ -697,7 +699,7 @@ function setView(){
   <div class="card grp">${s.assets.map((x,i)=>`<label class="sr"><span class="sym sm" style="background:${symCol(x.s,i)}">${esc(x.s?String(x.s).slice(0,4):String(x.n).slice(0,1))}</span><span class="sl">${esc(x.n)}<small class="num">${esc(x.s)}</small></span>${val(`data-asset="${i}"`,+x.p,"%","92px")}<button class="trash press" data-act="assetDel" data-i="${i}" aria-label="حذف">${ic("trash")}</button></label>`).join("")}${s.assets.length?"":`<div class="empty" style="padding:16px">ماكو استثمارات. ضيفها من صفحة الاستثمار.</div>`}</div>
   </details>
   <div class="foot">التحذيرات تطلع داخل التطبيق من تسجّل مصروف.</div>
-  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 19</div>`;
+  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 20</div>`;
 }
 const SI={money:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/>',rate:'<path d="M7 7.5h11l-3-3M17 16.5H6l3 3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',chart:'<path d="M3.5 17.5 9 12l4 4 7.5-7.5M15 8.5h5.5V14"/>',
@@ -816,7 +818,7 @@ function saveExp(cat){if(cat)newCat=cat;const a=+amt||0;if(!a){const el=$("#amtv
   M(k).exp.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a,c:newCat,n:$("#aNote").value.trim().slice(0,60),t:d.getTime()});
   save(k);closeSheet();if(tab!=="home"&&tab!=="exp")tab="home";render(false);
   const c=calc();
-  if(OBLC.has(newCat)){toast("انسجل "+f(a)+" بالالتزامات (مواصلات)");hap("ok");return}
+  if(OBLC.has(newCat)){toast("انسجل "+f(a)+" بالالتزامات ("+catOf(newCat).n+")");hap("ok");return}
   if(c.spent>c.P&&before.spent<=before.P){toast("دخلت على فلوس الادخار","r");hap("warn");notify("محفظتي","صرفك دخل على فلوس الادخار")}
   else if(c.spent>=.8*c.P&&before.spent<.8*before.P){toast("وصلت 80% من مصروف الشهر","o");hap("warn");notify("محفظتي","صرفت 80% من مصروف الشهر")}
   else if(c.tod>c.allow&&before.tod<=before.allow){toast("تجاوزت حدّك اليوم","o");hap("warn");notify("محفظتي","تجاوزت حد صرفك اليوم")}
