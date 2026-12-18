@@ -549,7 +549,7 @@ function calc(k){
   if(li&&li.active){O=oblSum0+(+li.L.a);I=0;Pfull=Math.max(0,s.salary-O)}
   else{Pfull=s.salary*s.split.p/100;O=s.salary*s.split.o/100;I=s.salary*s.split.i/100+(m.payout?(+m.payInv||0):(li?li.extra:0))}
   const sav=s.sav||DEF.sav,SV=li&&li.active?0:Math.min(Pfull,+sav.monthly||0),P=Pfull-SV;
-  const savedTot=Object.values(S.months).reduce((a,x)=>a+(x&&+x.saved||0),0);
+  const savedTot=(+sav.start||0)+Object.values(S.months).reduce((a,x)=>a+(x&&+x.saved||0),0);
   const travelIn=Object.values(S.months).reduce((a,x)=>a+(x&&+x.travelIn||0),0),travelOut=Object.values(S.months).reduce((a,x)=>a+(x&&x.exp?x.exp.filter(e=>e.c==="trip").reduce((b,e)=>b+e.a,0):0),0);
   const td=d.toDateString();let spent=0,tod=0,trans=0,homeS=0;m.exp.forEach(e=>{if(e.c==="trip")return;if(isObl(e)){if(e.c==="home")homeS+=e.a;else trans+=e.a;return}spent+=e.a;if(k===cur&&new Date(e.t).toDateString()===td)tod+=e.a});
   const allow=Math.max(0,(P-(spent-tod))/(dim-day+1));const oblSum=s.obl.reduce((a,o)=>a+(+o.a||0),0);
@@ -711,6 +711,7 @@ function setView(){
     ${row("tag","#30b0c7","الاسم",`<span class="sv" style="width:52%"><input data-sav="name" maxlength="30" value="${esc(sv.name)}" style="text-align:right;direction:rtl"></span>`)}
     ${row("repeat","#34c759","كل شهر",val('data-sav="monthly"',+sv.monthly?f(sv.monthly):"","د.ع"))}
     ${row("target","#ff2d55","الهدف",val('data-sav="goal"',+sv.goal?f(sv.goal):"","د.ع"),"اختياري")}
+    ${row("box","#ff9500","كان عندك قبل التطبيق",val('data-sav="start"',+sv.start?f(sv.start):"","د.ع"),"ينضاف على مجموع الادخار")}
   </div>
   <div class="foot" id="savNote"></div>
   <div class="sec"><span>${esc((s.loan||DEF.loan).n)}</span><span id="loanLeft"></span></div>
@@ -734,7 +735,7 @@ function setView(){
   </details>
   <div class="foot">التحذيرات تطلع داخل التطبيق من تسجّل مصروف.</div>
   ${bkSection()}
-  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 22</div>`;
+  <div class="foot" style="text-align:center;margin-top:18px">محفظتي · ${IS_APK||IS_NATIVE()?"أندرويد":IS_WEBAPP?"ويب":"Claude"} · نسخة 23</div>`;
 }
 const SI={money:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/>',rate:'<path d="M7 7.5h11l-3-3M17 16.5H6l3 3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',chart:'<path d="M3.5 17.5 9 12l4 4 7.5-7.5M15 8.5h5.5V14"/>',
